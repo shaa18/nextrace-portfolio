@@ -1,0 +1,22 @@
+---
+import { STATUS_META } from '@/utils/content';
+
+interface Props {
+  status: keyof typeof STATUS_META;
+}
+
+const { status } = Astro.props;
+const meta = STATUS_META[status];
+---
+
+<span
+  class="inline-flex items-center gap-1.5 font-mono text-[0.68rem] uppercase tracking-[0.06em] px-2 py-0.5 rounded-[2px] border border-[var(--rule-hairline)] whitespace-nowrap"
+  style={`color:${meta.ink}; background-color:${meta.bg};`}
+>
+  <span
+    aria-hidden="true"
+    class="inline-block w-1.5 h-1.5 rounded-full"
+    style={`background-color:${meta.dot};`}
+  ></span>
+  {meta.label}
+</span>

@@ -1,0 +1,24 @@
+code: "SYS-01"
+title: "Network Administration Dashboard"
+domain: "Enterprise Networking"
+problem: "Specific network administration pain point and operational workflow pending confirmation from repository evidence."
+summary: "Registered dossier for the Network Administration Dashboard project. Implementation details, stack, and verified features will be populated once repository access is provided."
+capabilities: []
+missingEvidence:
+  - "GitHub repository URL or local source folder"
+  - "Exact problem/workflow addressed and intended users"
+  - "Confirmed frontend, backend, database, and data source (mock vs. synthetic lab vs. live)"
+  - "Actual implementation status and ownership (personal / academic / professional)"
+  - "Screenshots, demo link, engineering challenges, and verified observations"
+technologies: []
+status: "scoping"
+visibility: "hidden"
+featured: false
+featuredCaseStudy: false
+order: 1
+date: 2026-12-27
+caseStudySlug: ""
+repositoryUrl: ""
+liveUrl: ""
+diagramKind: "mesh"
+isTemplatePlaceholder: true

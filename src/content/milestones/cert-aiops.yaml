@@ -1,0 +1,12 @@
+type: "certification"
+title: "AI Tech Practitioner"
+organization: "Cisco"
+dateStart: "Verified Credential"
+context: "Connected operational reliability, telemetry, and automated incident troubleshooting concepts with AI-assisted diagnostics."
+skills:
+  - "AIOps"
+  - "Observability"
+  - "RCA"
+verificationUrl: ""
+order: 8
+isTemplatePlaceholder: false

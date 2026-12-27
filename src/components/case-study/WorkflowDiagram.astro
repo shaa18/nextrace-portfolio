@@ -1,0 +1,44 @@
+---
+interface Step {
+  step: string;
+  label: string;
+  detail: string;
+}
+
+interface Props {
+  steps: Step[];
+  title?: string;
+}
+
+const { steps, title = 'System Workflow' } = Astro.props;
+---
+
+{steps.length > 0 && (
+  <figure class="my-6 m-0 border border-[var(--rule-hairline)] bg-[var(--bg-surface)] p-4 sm:p-5 rounded-[2px]">
+    <figcaption class="ss-label-mono pb-3 mb-4 border-b border-[var(--rule-hairline)]">
+      {title}
+    </figcaption>
+    <ol class="list-none m-0 p-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      {steps.map((s, idx) => (
+        <li class="relative border border-[var(--rule-hairline)] bg-[var(--bg-paper)] p-3.5 rounded-[2px] flex flex-col gap-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-[0.68rem] tracking-[0.06em] text-[var(--accent-blue)] font-medium">
+              STEP {s.step}
+            </span>
+            {idx < steps.length - 1 && (
+              <span aria-hidden="true" class="hidden lg:inline font-mono text-[0.8rem] text-[var(--accent-orange)]">
+                →
+              </span>
+            )}
+          </div>
+          <span class="font-sans text-[0.9rem] font-semibold text-[var(--ink-primary)] leading-snug">
+            {s.label}
+          </span>
+          <span class="text-[0.82rem] text-[var(--ink-secondary)] leading-relaxed">
+            {s.detail}
+          </span>
+        </li>
+      ))}
+    </ol>
+  </figure>
+)}

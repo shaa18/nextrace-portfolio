@@ -1,0 +1,257 @@
+{
+  "siteName": "NEXTRACE",
+  "name": "Shashank Dadhich",
+  "roleLine": "Consulting Engineer Trainee · Cisco CX (Lifecycle Services)",
+  "location": "Bengaluru, India",
+  "revisionLabel": "ED. 01 · REV 2026.12",
+  "headline": "Understanding systems. Connecting ideas. Building what matters.",
+  "supportingStatement": "Exploring the intersection of infrastructure, software, cloud and applied AI through engineering, experimentation and thoughtful problem-solving.",
+  "introParagraphs": [
+    "I’m drawn to the spaces where technology meets problem-solving — where infrastructure, software, cloud and AI come together to shape how real systems work.",
+    "My focus spans enterprise networking, cloud technologies, software engineering and applied AI. I enjoy understanding what happens beneath the surface: how components interact, where complexity emerges, and how thoughtful engineering can turn that complexity into something reliable, useful and scalable.",
+    "What defines my approach is the ability to look beyond individual technologies. I connect the bigger picture with the engineering details — combining structured thinking, practical experimentation and product perspective to explore solutions that are not just technically sound, but meaningful in practice.",
+    "NEXTRACE is where I document that process: the systems I build, the problems I investigate, the ideas I challenge and the solutions I explore."
+  ],
+  "positioningAreas": [
+    {
+      "title": "Enterprise Networking",
+      "focus": "CCNA-grounded TCP/IP, DNS, routing, switching, Linux, SSH, and ongoing learning in SD-WAN and network lifecycle workflows."
+    },
+    {
+      "title": "Cloud & Containers",
+      "focus": "AWS operations, Google Cloud (GCP) architecture certification, Docker multi-stage builds, Kubernetes orchestration, and health probes."
+    },
+    {
+      "title": "CI/CD & Release Reliability",
+      "focus": "Jenkins and GitHub Actions pipelines, SonarQube quality gates, Artifactory publishing, automated deployment gates, and drift detection."
+    },
+    {
+      "title": "Automation & Backend",
+      "focus": "Python and Bash automation, REST API integrations, Java/Spring Boot, FastAPI, and multi-database SQL validation across PostgreSQL, MySQL, MongoDB, and SQLite."
+    },
+    {
+      "title": "AI & Diagnostic Systems",
+      "focus": "B.Tech AI/ML foundation, grounded BM25 runbook retrieval, optional LLM tool calling, and safe dry-run remediation guardrails."
+    },
+    {
+      "title": "Systems & Product Thinking",
+      "focus": "Root cause analysis, technical design documentation, cross-functional Agile collaboration, and matching complexity to real constraints."
+    }
+  ],
+  "approachSteps": [
+    {
+      "index": "01",
+      "title": "Frame the actual problem",
+      "description": "Separate symptoms from root constraints, and verify who is affected before sketching a solution."
+    },
+    {
+      "index": "02",
+      "title": "Map the system boundary",
+      "description": "Understand existing components, dependencies, failure modes, and operational realities."
+    },
+    {
+      "index": "03",
+      "title": "Evaluate viable alternatives",
+      "description": "Compare simple vs. complex approaches explicitly against cost, reliability, and maintenance burden."
+    },
+    {
+      "index": "04",
+      "title": "Build, observe, and document trade-offs",
+      "description": "Implement cleanly with validation and auditability, observe real behavior, and record what to revisit later."
+    }
+  ],
+  "currentExplorations": [
+    {
+      "id": "EXP-01",
+      "topic": "SD-WAN & network lifecycle fundamentals",
+      "domain": "Enterprise Networking",
+      "question": "How do design, deployment, telemetry extraction, and lifecycle automation keep enterprise networks reliable as they scale?",
+      "status": "in-progress"
+    },
+    {
+      "id": "EXP-02",
+      "topic": "Grounded AI & NetOps diagnostics",
+      "domain": "AI & Machine Learning",
+      "question": "How do deterministic L2/L3 checks, BM25 runbook retrieval, policy guardrails, and optional LLM tool calling work together safely?",
+      "status": "experiment"
+    },
+    {
+      "id": "EXP-03",
+      "topic": "Observability & deployment reliability",
+      "domain": "Cloud & DevOps",
+      "question": "How can health probes, SonarQube quality gates, Prometheus/Grafana signals, and SQL/API checks reduce release risk?",
+      "status": "in-progress"
+    }
+  ],
+  "skillGroups": [
+    {
+      "tier": "hands-on",
+      "description": "Applied across shipped projects, automation workflows, and professional engineering roles listed on my resume.",
+      "skills": [
+        {
+          "name": "Python",
+          "domain": "Languages"
+        },
+        {
+          "name": "Bash",
+          "domain": "Scripting"
+        },
+        {
+          "name": "Java",
+          "domain": "Languages"
+        },
+        {
+          "name": "SQL",
+          "domain": "Databases"
+        },
+        {
+          "name": "REST APIs",
+          "domain": "Backend"
+        },
+        {
+          "name": "Spring Boot",
+          "domain": "Backend"
+        },
+        {
+          "name": "Docker",
+          "domain": "Containers"
+        },
+        {
+          "name": "Kubernetes",
+          "domain": "Containers"
+        },
+        {
+          "name": "Jenkins",
+          "domain": "CI/CD"
+        },
+        {
+          "name": "GitHub Actions",
+          "domain": "CI/CD"
+        },
+        {
+          "name": "SonarQube",
+          "domain": "Quality Gates"
+        },
+        {
+          "name": "Artifactory",
+          "domain": "CI/CD"
+        },
+        {
+          "name": "Git",
+          "domain": "DevOps"
+        },
+        {
+          "name": "Linux",
+          "domain": "Systems"
+        },
+        {
+          "name": "Cisco IOS CLI Parsing",
+          "domain": "Networking"
+        },
+        {
+          "name": "BM25 Retrieval",
+          "domain": "AI / Search"
+        },
+        {
+          "name": "SQLite",
+          "domain": "Databases"
+        },
+        {
+          "name": "PostgreSQL / MySQL / MongoDB",
+          "domain": "Databases"
+        },
+        {
+          "name": "Postman",
+          "domain": "API Testing"
+        }
+      ]
+    },
+    {
+      "tier": "working-knowledge",
+      "description": "Foundational and applied knowledge supported by coursework, certifications, labs, and operational exposure.",
+      "skills": [
+        {
+          "name": "TCP/IP, DNS & HTTP/HTTPS",
+          "domain": "Networking"
+        },
+        {
+          "name": "Routing & Switching",
+          "domain": "Networking"
+        },
+        {
+          "name": "SSH",
+          "domain": "Systems"
+        },
+        {
+          "name": "AWS & AWS Security Groups",
+          "domain": "Cloud"
+        },
+        {
+          "name": "Google Cloud (GCP)",
+          "domain": "Cloud"
+        },
+        {
+          "name": "Root Cause Analysis (RCA)",
+          "domain": "Reliability"
+        },
+        {
+          "name": "Configuration Drift Detection",
+          "domain": "Reliability"
+        },
+        {
+          "name": "Health Probes & Release Gates",
+          "domain": "Reliability"
+        },
+        {
+          "name": "Prometheus & Grafana",
+          "domain": "Observability"
+        },
+        {
+          "name": "FastAPI",
+          "domain": "Backend"
+        },
+        {
+          "name": "C / C++",
+          "domain": "Languages"
+        },
+        {
+          "name": "NLP",
+          "domain": "AI / ML"
+        }
+      ]
+    },
+    {
+      "tier": "currently-learning",
+      "description": "Topics actively being explored through enterprise learning and technical prototyping.",
+      "skills": [
+        {
+          "name": "SD-WAN",
+          "domain": "Networking"
+        },
+        {
+          "name": "Network Lifecycle Concepts",
+          "domain": "Networking"
+        },
+        {
+          "name": "RAG",
+          "domain": "AI / ML"
+        },
+        {
+          "name": "Generative AI",
+          "domain": "AI / ML"
+        },
+        {
+          "name": "Agentic AI & LLM Tool Calling",
+          "domain": "AI / ML"
+        }
+      ]
+    }
+  ],
+  "links": {
+    "github": "https://github.com/shaa18",
+    "linkedin": "https://www.linkedin.com/in/shashank-dadhich-b61880210/",
+    "email": "dadhichshashank00@gmail.com",
+    "resumePath": "/assets/resume/Shashank_Dadhich_Resume.pdf"
+  },
+  "isTemplatePlaceholder": false
+}

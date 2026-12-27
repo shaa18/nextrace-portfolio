@@ -1,0 +1,40 @@
+---
+interface Phase {
+  phase: string;
+  period: string;
+  summary: string;
+}
+
+interface Props {
+  phases: Phase[];
+}
+
+const { phases } = Astro.props;
+---
+
+{phases.length > 0 && (
+  <div class="my-6 border border-[var(--rule-hairline)] bg-[var(--bg-surface)] p-4 sm:p-5 rounded-[2px]">
+    <p class="ss-label-mono pb-3 mb-4 mt-0 border-b border-[var(--rule-hairline)]">Project Timeline</p>
+    <ol class="list-none m-0 p-0 space-y-4 border-l border-[var(--rule-strong)] pl-5">
+      {phases.map((item) => (
+        <li class="relative">
+          <span
+            aria-hidden="true"
+            class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 bg-[var(--bg-paper)] border-2 border-[var(--accent-blue)] rounded-full"
+          ></span>
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+            <span class="font-mono text-[0.76rem] font-medium text-[var(--ink-primary)]">
+              {item.phase}
+            </span>
+            <span class="font-mono text-[0.68rem] uppercase tracking-[0.06em] text-[var(--ink-secondary)]">
+              {item.period}
+            </span>
+          </div>
+          <p class="mt-1 mb-0 text-[0.88rem] text-[var(--ink-secondary)] leading-relaxed">
+            {item.summary}
+          </p>
+        </li>
+      ))}
+    </ol>
+  </div>
+)}

@@ -1,0 +1,35 @@
+---
+interface Constraint {
+  label: string;
+  detail: string;
+  kind: 'technical' | 'operational' | 'resource' | 'security';
+}
+
+interface Props {
+  constraints: Constraint[];
+}
+
+const { constraints } = Astro.props;
+---
+
+{constraints.length > 0 && (
+  <div class="my-6 border border-[var(--rule-hairline)] bg-[var(--bg-surface)] rounded-[2px]">
+    <div class="px-4 py-2.5 border-b border-[var(--rule-hairline)] bg-[var(--bg-inset)] flex items-center justify-between">
+      <span class="ss-label-mono text-[var(--ink-primary)]">Constraints &amp; Requirements Ledger</span>
+      <span class="font-mono text-[0.66rem] text-[var(--ink-secondary)]">{constraints.length} items</span>
+    </div>
+    <dl class="m-0 divide-y divide-[var(--rule-hairline)]">
+      {constraints.map((c) => (
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 px-4 py-3">
+          <dt class="sm:col-span-4 flex flex-col gap-0.5">
+            <span class="font-sans text-[0.88rem] font-medium text-[var(--ink-primary)]">{c.label}</span>
+            <span class="font-mono text-[0.64rem] uppercase tracking-[0.06em] text-[var(--accent-blue)]">{c.kind}</span>
+          </dt>
+          <dd class="sm:col-span-8 m-0 text-[0.88rem] text-[var(--ink-secondary)] leading-relaxed">
+            {c.detail}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+)}

@@ -1,0 +1,17 @@
+type: "education"
+title: "B.Tech in Computer Science & Engineering (AI/ML)"
+organization: "G. L. Bajaj Institute of Technology and Management"
+location: "Noida, India"
+dateStart: "Aug 2022"
+dateEnd: "Jun 2026"
+context: "Completed Bachelor of Technology in Computer Science & Engineering with specialization in AI/ML, building core foundations in software engineering, systems, databases, networking, and applied machine learning."
+takeaways:
+  - "Combined CS fundamentals with AI/ML specialization while completing industry internships in cloud infrastructure and release quality engineering."
+skills:
+  - "Computer Science"
+  - "AI/ML Specialization"
+  - "Python"
+  - "Databases"
+  - "Networking"
+order: 4
+isTemplatePlaceholder: false

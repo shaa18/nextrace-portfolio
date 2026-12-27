@@ -1,0 +1,139 @@
+---
+import { withBase } from '@/utils/withBase';
+import { domainSlug } from '@/utils/content';
+
+interface DomainCount {
+  domain: string;
+  count: number;
+}
+
+interface Props {
+  domains: DomainCount[];
+}
+
+const { domains } = Astro.props;
+
+const positions = [
+  { key: 'Cloud & DevOps', x: 82, y: 66, code: 'D-01', short: 'Cloud & DevOps' },
+  { key: 'AI & Machine Learning', x: 338, y: 66, code: 'D-02', short: 'AI & ML' },
+  { key: 'Enterprise Networking', x: 68, y: 186, code: 'D-03', short: 'Networking' },
+  { key: 'Security', x: 352, y: 186, code: 'D-04', short: 'Security' },
+  { key: 'Backend & Software Systems', x: 210, y: 252, code: 'D-05', short: 'Backend & Systems' },
+];
+
+const countMap = new Map(domains.map((d) => [d.domain, d.count]));
+---
+
+<div class="border border-[var(--rule-hairline)] bg-[var(--bg-surface)] p-4 sm:p-5 rounded-[2px]">
+  <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-[var(--rule-hairline)]">
+    <span class="ss-label-mono">Fig. 01 — System Domains</span>
+    <span class="font-mono text-[0.66rem] text-[var(--ink-secondary)]">Interactive Index</span>
+  </div>
+
+  <svg
+    viewBox="0 0 420 292"
+    role="img"
+    aria-label="Diagram connecting five engineering domains around NEXTRACE: Cloud and DevOps, AI and Machine Learning, Enterprise Networking, Security, and Backend and Software Systems."
+    class="w-full h-auto block"
+  >
+    <title>NEXTRACE connected engineering domain map</title>
+    <!-- Subtle drafting grid -->
+    <defs>
+      <pattern id="ss-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+        <path d="M 24 0 L 0 0 0 24" fill="none" stroke="var(--rule-hairline)" stroke-width="0.6" opacity="0.65" />
+      </pattern>
+    </defs>
+    <rect x="0" y="0" width="420" height="292" fill="url(#ss-grid)" />
+
+    <!-- Secondary cross-domain signal links -->
+    <g stroke="var(--rule-strong)" stroke-width="1" stroke-dasharray="3 3" opacity="0.85">
+      <line x1="82" y1="66" x2="338" y2="66" />
+      <line x1="82" y1="66" x2="68" y2="186" />
+      <line x1="338" y1="66" x2="352" y2="186" />
+      <line x1="68" y1="186" x2="210" y2="252" />
+      <line x1="352" y1="186" x2="210" y2="252" />
+    </g>
+
+    <!-- Primary spokes to center hub -->
+    <g stroke="var(--accent-blue)" stroke-width="1.25">
+      <line x1="210" y1="142" x2="82" y2="66" />
+      <line x1="210" y1="142" x2="338" y2="66" />
+      <line x1="210" y1="142" x2="68" y2="186" />
+      <line x1="210" y1="142" x2="352" y2="186" />
+      <line x1="210" y1="142" x2="210" y2="252" />
+    </g>
+
+    <!-- Signal pulse nodes along edges -->
+    <circle cx="143" cy="104" r="2.6" fill="var(--accent-orange)" />
+    <circle cx="277" cy="104" r="2.6" fill="var(--accent-blue)" />
+    <circle cx="133" cy="164" r="2.6" fill="var(--accent-blue)" />
+    <circle cx="287" cy="164" r="2.6" fill="var(--accent-orange)" />
+
+    <!-- Central Hub -->
+    <g>
+      <rect x="150" y="116" width="120" height="52" fill="var(--bg-paper)" stroke="var(--ink-primary)" stroke-width="1.4" />
+      <rect x="154" y="120" width="112" height="44" fill="none" stroke="var(--rule-hairline)" stroke-width="0.8" />
+      <text x="210" y="146" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="0.14em" fill="var(--ink-primary)" font-weight="500">
+        NEXTRACE
+      </text>
+    </g>
+
+    <!-- Domain Nodes -->
+    {positions.map((node) => {
+      const boxW = node.key === 'Backend & Software Systems' ? 148 : 112;
+      const boxH = 42;
+      const count = countMap.get(node.key) ?? 0;
+      const href = withBase(`/systems/?domain=${encodeURIComponent(domainSlug(node.key))}`);
+      return (
+        <a href={href} class="group">
+          <rect
+            x={node.x - boxW / 2}
+            y={node.y - boxH / 2}
+            width={boxW}
+            height={boxH}
+            fill="var(--bg-paper)"
+            stroke="var(--ink-primary)"
+            stroke-width="1"
+            class="transition-colors duration-150 group-hover:stroke-[var(--accent-blue)] group-hover:fill-[var(--bg-blueprint)]"
+          />
+          <text
+            x={node.x}
+            y={node.y - 5}
+            text-anchor="middle"
+            font-family="IBM Plex Mono, monospace"
+            font-size="8"
+            letter-spacing="0.06em"
+            fill="var(--accent-orange-ink)"
+          >
+            {node.code} · {String(count).padStart(2, '0')}
+          </text>
+          <text
+            x={node.x}
+            y={node.y + 9}
+            text-anchor="middle"
+            font-family="IBM Plex Sans, sans-serif"
+            font-size="10.2"
+            font-weight="500"
+            fill="var(--ink-primary)"
+          >
+            {node.short}
+          </text>
+        </a>
+      );
+    })}
+  </svg>
+
+  <!-- Accessible Legend Links -->
+  <ul class="list-none m-0 mt-3 pt-3 border-t border-[var(--rule-hairline)] p-0 flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-[0.69rem]">
+    {positions.map((node) => (
+      <li>
+        <a
+          href={withBase(`/systems/?domain=${encodeURIComponent(domainSlug(node.key))}`)}
+          class="text-[var(--ink-secondary)] hover:text-[var(--accent-blue)] no-underline transition-colors"
+        >
+          <span class="text-[var(--accent-blue)]">{node.code}</span> {node.short} ({countMap.get(node.key) ?? 0})
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>

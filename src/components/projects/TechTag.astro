@@ -1,0 +1,10 @@
+---
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+---
+
+<span class="inline-block font-mono text-[0.69rem] text-[var(--ink-secondary)] bg-[var(--bg-inset)] border border-[var(--rule-hairline)] px-1.5 py-0.5 rounded-[2px] whitespace-nowrap">
+  {label}
+</span>

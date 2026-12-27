@@ -1,0 +1,20 @@
+type: "experience"
+title: "Software Quality Assurance Engineer (Promoted from SE Testing Intern)"
+organization: "AdvantageClub.ai"
+location: "Gurugram, India"
+dateStart: "Dec 2025"
+dateEnd: "Aug 2026"
+context: "Owned automated validation across UI, REST APIs, and multi-instance backend databases — integrating quality gates directly into CI/CD pipelines to protect production release reliability."
+takeaways:
+  - "Integrated UI and REST API validation suites into Jenkins and GitHub Actions CI/CD pipelines, enforcing automated deployment gates to safeguard production release reliability."
+  - "Authored complex SQL validation queries across multi-instance databases to detect schema and data-integrity mismatches across high-throughput backend services."
+  - "Automated 250+ end-to-end regression scenarios spanning UI, REST APIs, and database consistency checks, improving release confidence and earning accelerated promotion to full-time engineering."
+skills:
+  - "Jenkins"
+  - "GitHub Actions"
+  - "REST APIs"
+  - "SQL"
+  - "CI/CD Gates"
+  - "Regression Automation"
+order: 2
+isTemplatePlaceholder: false

@@ -1,0 +1,44 @@
+code: "SYS-02"
+title: "Cloud Native DevOps Platform"
+domain: "Cloud & DevOps"
+problem: "Standardizing repeatable builds, automated quality gating, hardened container packaging, and zero-downtime Kubernetes rollouts for a modular Java microservice."
+summary: "Production-inspired Spring Boot service demonstrating a complete CI/CD workflow across Jenkins, GitHub Actions (JaCoCo), SonarQube quality gates, Artifactory publishing, non-root multi-stage Docker builds, and health-probe-backed Kubernetes deployments."
+capabilities:
+  - label: "Spring Boot REST service (/, /status, /info, /actuator/health) with unit tests"
+    state: "implemented"
+  - label: "Non-root multi-stage Docker build"
+    state: "implemented"
+  - label: "Jenkinsfile pipeline (build, test, SonarQube gate, Artifactory, Docker, K8s deploy)"
+    state: "implemented"
+  - label: "GitHub Actions CI workflow with JaCoCo coverage report archiving & Docker build"
+    state: "implemented"
+  - label: "Kubernetes manifests (namespace, deployment, service, secret template, deploy.sh)"
+    state: "implemented"
+  - label: "Helm charts, Prometheus/Grafana monitoring & centralized logging"
+    state: "planned"
+missingEvidence: []
+technologies:
+  - "Java 17"
+  - "Spring Boot"
+  - "Maven"
+  - "Docker"
+  - "Kubernetes"
+  - "Jenkins"
+  - "GitHub Actions"
+  - "SonarQube"
+  - "Artifactory"
+  - "JaCoCo"
+  - "Bash"
+status: "completed"
+visibility: "active"
+ownership: "personal"
+featured: true
+featuredCaseStudy: false
+order: 2
+date: 2026-12-26
+updated: 2026-12-26
+caseStudySlug: "cloud-native-devops-platform"
+repositoryUrl: "https://github.com/shaa18/cloud-native-devops-platform"
+liveUrl: ""
+diagramKind: "pipeline"
+isTemplatePlaceholder: false

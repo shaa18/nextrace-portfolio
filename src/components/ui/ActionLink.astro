@@ -1,0 +1,37 @@
+---
+import { withBase } from '@/utils/withBase';
+
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary' | 'quiet';
+  external?: boolean;
+  class?: string;
+}
+
+const { href, variant = 'secondary', external = false, class: className = '' } = Astro.props;
+const resolvedHref = withBase(href);
+
+const base =
+  'inline-flex items-center gap-2 font-mono text-[0.76rem] tracking-[0.03em] transition-colors duration-150 rounded-[2px] no-underline';
+
+const variants = {
+  primary:
+    'px-4 py-2.5 bg-[var(--ink-primary)] text-[var(--bg-paper)] border border-[var(--ink-primary)] hover:bg-[var(--accent-blue)] hover:border-[var(--accent-blue)]',
+  secondary:
+    'px-3.5 py-2 bg-[var(--bg-surface)] text-[var(--ink-primary)] border border-[var(--rule-strong)] hover:border-[var(--accent-blue)] hover:text-[var(--accent-blue)]',
+  quiet:
+    'py-1 text-[var(--accent-blue)] hover:text-[var(--accent-orange-ink)] underline underline-offset-4 decoration-1',
+};
+---
+
+<a
+  href={resolvedHref}
+  class:list={[base, variants[variant], className]}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+>
+  <slot />
+  {external && (
+    <span aria-hidden="true" class="text-[0.82em] leading-none">↗</span>
+  )}
+</a>

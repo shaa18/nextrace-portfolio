@@ -1,0 +1,222 @@
+---
+import '@fontsource/newsreader/400.css';
+import '@fontsource/newsreader/500.css';
+import '@fontsource/newsreader/600.css';
+import '@fontsource/newsreader/400-italic.css';
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+
+import '@/styles/global.css';
+import Masthead from '@/components/layout/Masthead.astro';
+import Footer from '@/components/layout/Footer.astro';
+import { getEntry } from 'astro:content';
+import { withBase } from '@/utils/withBase';
+
+interface Props {
+  title: string;
+  description: string;
+  ogType?: 'website' | 'article';
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  hasMermaid?: boolean;
+}
+
+const { title, description, ogType = 'website', jsonLd, hasMermaid = false } = Astro.props;
+const profileEntry = await getEntry('profile', 'site');
+const profile = profileEntry!.data;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site || Astro.url.origin).toString();
+const fullTitle = title.includes(profile.siteName) ? title : `${title} | ${profile.siteName}`;
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
+    <link rel="manifest" href={withBase('/site.webmanifest')} />
+    <meta name="theme-color" content="#141716" />
+
+    <!-- Prevent theme flash: defaults to dark for first-time visitors -->
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('ss-theme');
+          document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark';
+        } catch {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={profile.siteName} />
+    <meta property="og:image" content={new URL(withBase('/assets/og-nextrace.png'), Astro.site || Astro.url.origin).toString()} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="NEXTRACE — Engineering & Technology Portfolio by Shashank Dadhich" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL(withBase('/assets/og-nextrace.png'), Astro.site || Astro.url.origin).toString()} />
+
+    {jsonLd && (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    )}
+  </head>
+  <body>
+    <a href="#main-content" class="ss-skip-link">Skip to main content</a>
+
+    <Masthead
+      siteName={profile.siteName}
+      revisionLabel={profile.revisionLabel}
+      resumePath={profile.links.resumePath}
+    />
+
+    <main id="main-content" tabindex="-1" class="flex-1 focus:outline-none">
+      <slot />
+    </main>
+
+    <Footer
+      siteName={profile.siteName}
+      name={profile.name}
+      revisionLabel={profile.revisionLabel}
+      links={profile.links}
+    />
+
+    {hasMermaid && (
+      <script>
+        function getMermaidThemeVars(isDark: boolean) {
+          if (isDark) {
+            return {
+              background: '#1b1f1d',
+              primaryColor: '#1f2b3d',
+              primaryBorderColor: '#7ca6e8',
+              primaryTextColor: '#e8eae6',
+              secondaryColor: '#31231b',
+              secondaryBorderColor: '#e08a59',
+              secondaryTextColor: '#e8eae6',
+              tertiaryColor: '#232825',
+              tertiaryBorderColor: '#444d48',
+              lineColor: '#a5aea9',
+              textColor: '#e8eae6',
+              fontSize: '13px',
+              edgeLabelBackground: '#1b1f1d',
+              clusterBkg: '#141716',
+              clusterBorder: '#444d48',
+            };
+          }
+          return {
+            background: '#fafaf7',
+            primaryColor: '#eef2f7',
+            primaryBorderColor: '#365f9d',
+            primaryTextColor: '#202522',
+            secondaryColor: '#f5eae3',
+            secondaryBorderColor: '#d47745',
+            secondaryTextColor: '#202522',
+            tertiaryColor: '#ecece6',
+            tertiaryBorderColor: '#bcc3ba',
+            lineColor: '#565e5b',
+            textColor: '#202522',
+            fontSize: '13px',
+            edgeLabelBackground: '#fafaf7',
+            clusterBkg: '#f4f4f0',
+            clusterBorder: '#bcc3ba',
+          };
+        }
+
+        let mermaidApi: typeof import('mermaid').default | null = null;
+        let renderGeneration = 0;
+
+        async function renderAllMermaid() {
+          const rawBlocks = Array.from(
+            document.querySelectorAll<HTMLElement>(
+              'pre > code.language-mermaid, pre[data-language="mermaid"], pre.mermaid'
+            )
+          );
+          const existingFrames = Array.from(
+            document.querySelectorAll<HTMLElement>('figure.ss-mermaid-frame[data-mermaid-source]')
+          );
+
+          if (!rawBlocks.length && !existingFrames.length) return;
+
+          if (!mermaidApi) {
+            const mod = await import('mermaid');
+            mermaidApi = mod.default;
+          }
+
+          const isDark = document.documentElement.dataset.theme === 'dark';
+          mermaidApi.initialize({
+            startOnLoad: false,
+            theme: 'base',
+            fontFamily: '"IBM Plex Mono", ui-monospace, monospace',
+            themeVariables: getMermaidThemeVars(isDark),
+            flowchart: { curve: 'linear', htmlLabels: true },
+          });
+
+          const gen = ++renderGeneration;
+          let idx = 0;
+
+          for (const el of rawBlocks) {
+            const container =
+              el.tagName === 'CODE' && el.parentElement?.tagName === 'PRE' ? el.parentElement : el;
+            const source = el.textContent?.trim();
+            if (!source) continue;
+
+            const wrapper = document.createElement('figure');
+            wrapper.className = 'ss-mermaid-frame';
+            wrapper.dataset.mermaidSource = source;
+
+            try {
+              const { svg } = await mermaidApi.render(`ss-mermaid-${gen}-${idx++}`, source);
+              wrapper.innerHTML = svg;
+              const caption = document.createElement('figcaption');
+              caption.className =
+                'font-mono text-[0.68rem] uppercase tracking-[0.06em] text-[var(--ink-secondary)] mt-3 text-center';
+              caption.textContent = 'System Diagram · Rendered from editable Mermaid specification';
+              wrapper.appendChild(caption);
+              container.replaceWith(wrapper);
+            } catch {
+              // Keep raw Mermaid source block readable on parse error
+            }
+          }
+
+          for (const frame of existingFrames) {
+            const source = frame.dataset.mermaidSource;
+            if (!source) continue;
+            try {
+              const { svg } = await mermaidApi.render(`ss-mermaid-${gen}-${idx++}`, source);
+              frame.innerHTML = svg;
+              const caption = document.createElement('figcaption');
+              caption.className =
+                'font-mono text-[0.68rem] uppercase tracking-[0.06em] text-[var(--ink-secondary)] mt-3 text-center';
+              caption.textContent = 'System Diagram · Rendered from editable Mermaid specification';
+              frame.appendChild(caption);
+            } catch {
+              // Keep existing SVG on error
+            }
+          }
+        }
+
+        renderAllMermaid();
+        window.addEventListener('ss-theme-change', () => {
+          renderAllMermaid();
+        });
+      </script>
+    )}
+  </body>
+</html>

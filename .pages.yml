@@ -1,0 +1,485 @@
+media:
+  input: public/assets/media
+  output: /assets/media
+
+content:
+  - name: profile
+    label: Profile & Site Settings
+    type: file
+    path: src/content/profile/site.json
+    format: json
+    fields:
+      - name: siteName
+        label: Site Name
+        type: string
+        required: true
+      - name: name
+        label: Full Name
+        type: string
+        required: true
+      - name: roleLine
+        label: Role / Positioning Line
+        type: string
+        required: true
+      - name: location
+        label: Location
+        type: string
+      - name: revisionLabel
+        label: Revision / Edition Label
+        type: string
+      - name: headline
+        label: Homepage Headline
+        type: string
+        required: true
+      - name: supportingStatement
+        label: Supporting Statement
+        type: text
+        required: true
+      - name: introParagraphs
+        label: About Introduction Paragraphs
+        type: string
+        list: true
+      - name: positioningAreas
+        label: Positioning Areas
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Area Title
+            type: string
+          - name: focus
+            label: Short Focus Summary
+            type: text
+      - name: approachSteps
+        label: Problem-Solving Approach Steps
+        type: object
+        list: true
+        fields:
+          - name: index
+            label: Step Index
+            type: string
+          - name: title
+            label: Title
+            type: string
+          - name: description
+            label: Description
+            type: text
+      - name: currentExplorations
+        label: Current Explorations
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: ID
+            type: string
+          - name: topic
+            label: Topic
+            type: string
+          - name: domain
+            label: Domain
+            type: string
+          - name: question
+            label: Guiding Question
+            type: text
+          - name: status
+            label: Status
+            type: select
+            options:
+              values: [completed, experiment, in-progress, scoping]
+      - name: skillGroups
+        label: Skills by Proficiency Tier
+        type: object
+        list: true
+        fields:
+          - name: tier
+            label: Tier
+            type: select
+            options:
+              values: [hands-on, working-knowledge, currently-learning, pending-confirmation]
+          - name: description
+            label: Tier Scope Description
+            type: text
+          - name: skills
+            label: Skills
+            type: object
+            list: true
+            fields:
+              - name: name
+                label: Skill Name
+                type: string
+              - name: domain
+                label: Domain
+                type: string
+      - name: links
+        label: Links & Resume
+        type: object
+        fields:
+          - name: github
+            label: GitHub URL
+            type: string
+          - name: linkedin
+            label: LinkedIn URL
+            type: string
+          - name: email
+            label: Email Address
+            type: string
+          - name: resumePath
+            label: Resume PDF Path (under /public)
+            type: string
+      - name: isTemplatePlaceholder
+        label: Template Placeholder Flag
+        type: boolean
+        default: false
+
+  - name: projects
+    label: Systems / Projects
+    type: collection
+    path: src/content/projects
+    extension: yaml
+    format: yaml
+    filename: "{fields.title}.yaml"
+    fields:
+      - name: code
+        label: Reference Code (e.g. SYS-01)
+        type: string
+        required: true
+      - name: title
+        label: Project Title
+        type: string
+        required: true
+      - name: domain
+        label: Domain
+        type: select
+        required: true
+        options:
+          values:
+            - Cloud & DevOps
+            - AI & Machine Learning
+            - Enterprise Networking
+            - Security
+            - Backend & Software Systems
+      - name: problem
+        label: Problem Being Addressed
+        type: text
+        required: true
+      - name: summary
+        label: Solution Summary (concise card text)
+        type: text
+      - name: capabilities
+        label: Capability Status List
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Capability
+            type: string
+          - name: state
+            label: State
+            type: select
+            options:
+              values: [implemented, partially-implemented, planned, under-exploration]
+      - name: missingEvidence
+        label: Pending Confirmation / Missing Evidence
+        type: string
+        list: true
+      - name: technologies
+        label: Technologies Used
+        type: string
+        list: true
+        required: false
+      - name: status
+        label: Project Status
+        type: select
+        required: true
+        options:
+          values: [completed, experiment, in-progress, scoping]
+      - name: visibility
+        label: Listing Visibility (active = public, hidden = preserved in CMS only, archived = template)
+        type: select
+        options:
+          values: [active, hidden, archived]
+        default: active
+      - name: ownership
+        label: Ownership Type
+        type: select
+        options:
+          values: [personal, professional, academic]
+        default: personal
+      - name: featured
+        label: Feature on Overview
+        type: boolean
+        default: false
+      - name: featuredCaseStudy
+        label: Feature as Primary Case Study
+        type: boolean
+        default: false
+      - name: order
+        label: Display Order
+        type: number
+        default: 100
+      - name: date
+        label: Documented Date
+        type: date
+        required: true
+      - name: updated
+        label: Last Updated
+        type: date
+      - name: caseStudySlug
+        label: Linked Case Study Slug
+        type: string
+      - name: repositoryUrl
+        label: Repository URL
+        type: string
+      - name: liveUrl
+        label: Live Demo / Artifact URL
+        type: string
+      - name: diagramKind
+        label: Schematic Glyph
+        type: select
+        options:
+          values: [pipeline, mesh, ml-loop, shield, distributed, none]
+        default: pipeline
+      - name: isTemplatePlaceholder
+        label: Template Placeholder Flag
+        type: boolean
+        default: false
+
+  - name: caseStudies
+    label: Case Studies
+    type: collection
+    path: src/content/case-studies
+    extension: md
+    fields:
+      - name: projectSlug
+        label: Project Slug (matches caseStudySlug)
+        type: string
+        required: true
+      - name: subtitle
+        label: Subtitle / Summary
+        type: text
+        required: true
+      - name: statusNote
+        label: Status & Evidence Note
+        type: text
+        required: true
+      - name: role
+        label: Role
+        type: string
+      - name: timeframe
+        label: Timeframe
+        type: string
+      - name: readingScope
+        label: Focus Scope
+        type: string
+      - name: keyTakeaway
+        label: Core Architectural Takeaway
+        type: text
+      - name: constraints
+        label: Constraints & Requirements
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Label
+            type: string
+          - name: detail
+            label: Detail
+            type: text
+          - name: kind
+            label: Kind
+            type: select
+            options:
+              values: [technical, operational, resource, security]
+      - name: alternatives
+        label: Alternative Approaches
+        type: object
+        list: true
+        fields:
+          - name: approach
+            label: Approach
+            type: string
+          - name: strengths
+            label: Strengths
+            type: text
+          - name: weaknesses
+            label: Weaknesses
+            type: text
+          - name: verdict
+            label: Verdict
+            type: select
+            options:
+              values: [selected, rejected, deferred]
+      - name: decisions
+        label: Decisions & Trade-offs
+        type: object
+        list: true
+        fields:
+          - name: decision
+            label: Decision
+            type: string
+          - name: rationale
+            label: Rationale
+            type: text
+          - name: tradeoff
+            label: Accepted Trade-off
+            type: text
+          - name: revisitWhen
+            label: Revisit Trigger
+            type: string
+      - name: workflowSteps
+        label: Workflow Steps
+        type: object
+        list: true
+        fields:
+          - name: step
+            label: Step Number
+            type: string
+          - name: label
+            label: Step Label
+            type: string
+          - name: detail
+            label: Step Detail
+            type: text
+      - name: timeline
+        label: Project Timeline
+        type: object
+        list: true
+        fields:
+          - name: phase
+            label: Phase
+            type: string
+          - name: period
+            label: Period
+            type: string
+          - name: summary
+            label: Summary
+            type: text
+      - name: isTemplatePlaceholder
+        label: Template Placeholder Flag
+        type: boolean
+        default: false
+      - name: body
+        label: 13-Section Case Study Narrative (Markdown + Mermaid)
+        type: rich-text
+
+  - name: fieldNotes
+    label: Research & Insights
+    type: collection
+    path: src/content/field-notes
+    extension: md
+    fields:
+      - name: code
+        label: Reference Code (e.g. RI-01)
+        type: string
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: summary
+        label: Short Description / Summary
+        type: text
+        required: true
+      - name: category
+        label: Category
+        type: select
+        required: true
+        options:
+          values:
+            - prd
+            - case-study
+            - technical-research
+            - solution-blueprint
+      - name: contentLabel
+        label: Status / Nature Label (e.g. Proposed Concept, Research Draft)
+        type: string
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: publishedAt
+        label: Published Date
+        type: date
+        required: true
+      - name: updatedAt
+        label: Updated Date
+        type: date
+      - name: readingTime
+        label: Reading Time Override (minutes, optional)
+        type: number
+      - name: coverImage
+        label: Cover Image Path (optional, under /public)
+        type: image
+      - name: relatedProjects
+        label: Related Project Slugs (optional)
+        type: string
+        list: true
+      - name: draft
+        label: Draft (hide from public site)
+        type: boolean
+        default: true
+      - name: featured
+        label: Featured
+        type: boolean
+        default: false
+      - name: isTemplatePlaceholder
+        label: Template Placeholder Flag
+        type: boolean
+        default: false
+      - name: body
+        label: Main Content (Markdown, Tables, Code, Mermaid)
+        type: rich-text
+
+  - name: milestones
+    label: Milestones
+    type: collection
+    path: src/content/milestones
+    extension: yaml
+    format: yaml
+    fields:
+      - name: type
+        label: Milestone Type
+        type: select
+        required: true
+        options:
+          values: [experience, education, certification, achievement, learning]
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: organization
+        label: Organization / Context
+        type: string
+        required: true
+      - name: location
+        label: Location
+        type: string
+      - name: dateStart
+        label: Start Date
+        type: string
+        required: true
+      - name: dateEnd
+        label: End Date
+        type: string
+      - name: context
+        label: Context (Why it mattered)
+        type: text
+        required: true
+      - name: takeaways
+        label: Key Takeaways
+        type: string
+        list: true
+      - name: skills
+        label: Skills / Themes
+        type: string
+        list: true
+      - name: verificationUrl
+        label: Verification URL
+        type: string
+      - name: order
+        label: Display Order
+        type: number
+        default: 100
+      - name: isTemplatePlaceholder
+        label: Template Placeholder Flag
+        type: boolean
+        default: false

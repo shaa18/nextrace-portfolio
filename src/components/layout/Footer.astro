@@ -1,0 +1,95 @@
+---
+import { withBase } from '@/utils/withBase';
+import NextraceLogo from '@/components/ui/NextraceLogo.astro';
+
+interface Props {
+  siteName: string;
+  name: string;
+  revisionLabel?: string;
+  links: {
+    github: string;
+    linkedin: string;
+    email: string;
+    resumePath?: string;
+  };
+}
+
+const { siteName, name, revisionLabel, links } = Astro.props;
+const hasExternalLinks = Boolean(links.github || links.linkedin || links.email || links.resumePath);
+---
+
+<footer class="mt-auto border-t border-[var(--rule-hairline)] bg-[var(--bg-surface)]">
+  <div class="ss-container py-10">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+      <div class="md:col-span-5">
+        <a href={withBase('/')} aria-label={`${siteName} — Home`} class="no-underline inline-block">
+          <NextraceLogo size={22} />
+        </a>
+        <p class="text-[0.88rem] text-[var(--ink-secondary)] mt-3 mb-0 max-w-sm leading-relaxed">
+          An independent engineering and technology portfolio by {name}, exploring the intersection of infrastructure, software, cloud, AI and product thinking.
+        </p>
+        <p class="font-mono text-[0.69rem] text-[var(--ink-secondary)]/85 mt-3 mb-0 max-w-sm leading-relaxed">
+          Understanding complexity. Connecting technology. Creating meaningful solutions.
+        </p>
+      </div>
+
+      <div class="md:col-span-3">
+        <p class="ss-label-mono mb-3 mt-0">Index</p>
+        <nav aria-label="Footer">
+          <ul class="list-none m-0 p-0 grid grid-cols-2 md:grid-cols-1 gap-1.5 text-[0.88rem]">
+            <li><a href={withBase('/')} class="text-[var(--ink-primary)] hover:text-[var(--accent-blue)] no-underline">Overview</a></li>
+            <li><a href={withBase('/systems/')} class="text-[var(--ink-primary)] hover:text-[var(--accent-blue)] no-underline">Systems</a></li>
+            <li><a href={withBase('/notes/')} class="text-[var(--ink-primary)] hover:text-[var(--accent-blue)] no-underline">Research &amp; Insights</a></li>
+            <li><a href={withBase('/milestones/')} class="text-[var(--ink-primary)] hover:text-[var(--accent-blue)] no-underline">Milestones</a></li>
+            <li><a href={withBase('/about/')} class="text-[var(--ink-primary)] hover:text-[var(--accent-blue)] no-underline">About</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="md:col-span-4">
+        <p class="ss-label-mono mb-3 mt-0">Channels</p>
+        {hasExternalLinks ? (
+          <ul class="list-none m-0 p-0 flex flex-col gap-1.5 font-mono text-[0.78rem]">
+            {links.github && (
+              <li>
+                <a href={links.github} target="_blank" rel="noopener noreferrer" class="text-[var(--accent-blue)] hover:text-[var(--accent-orange-ink)] no-underline">
+                  GitHub ↗
+                </a>
+              </li>
+            )}
+            {links.linkedin && (
+              <li>
+                <a href={links.linkedin} target="_blank" rel="noopener noreferrer" class="text-[var(--accent-blue)] hover:text-[var(--accent-orange-ink)] no-underline">
+                  LinkedIn ↗
+                </a>
+              </li>
+            )}
+            {links.email && (
+              <li>
+                <a href={`mailto:${links.email}`} class="text-[var(--accent-blue)] hover:text-[var(--accent-orange-ink)] no-underline">
+                  {links.email}
+                </a>
+              </li>
+            )}
+            {links.resumePath && (
+              <li>
+                <a href={withBase(links.resumePath)} target="_blank" rel="noopener noreferrer" class="text-[var(--accent-blue)] hover:text-[var(--accent-orange-ink)] no-underline">
+                  Resume (PDF) ↗
+                </a>
+              </li>
+            )}
+          </ul>
+        ) : (
+          <p class="font-mono text-[0.73rem] text-[var(--ink-secondary)] m-0 leading-relaxed">
+            Configure GitHub, LinkedIn, email, and resume links in <code class="bg-[var(--bg-inset)] px-1 py-0.5 border border-[var(--rule-hairline)]">src/content/profile/site.json</code>.
+          </p>
+        )}
+      </div>
+    </div>
+
+    <div class="mt-8 pt-5 border-t border-[var(--rule-hairline)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-[0.7rem] text-[var(--ink-secondary)]">
+      <span>© {new Date().getFullYear()} {name}</span>
+      <span>{revisionLabel ? `${revisionLabel} · ` : ''}Built with Astro · Content-driven static architecture</span>
+    </div>
+  </div>
+</footer>

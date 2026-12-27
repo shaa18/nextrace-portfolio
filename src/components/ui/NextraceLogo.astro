@@ -1,0 +1,47 @@
+---
+interface Props {
+  showWordmark?: boolean;
+  size?: number;
+  class?: string;
+}
+
+const { showWordmark = true, size = 24, class: className = '' } = Astro.props;
+---
+
+<span class:list={['inline-flex items-center gap-2.5 shrink-0', className]}>
+  <svg
+    aria-hidden="true"
+    width={size}
+    height={size}
+    viewBox="0 0 32 32"
+    fill="none"
+    class="shrink-0"
+  >
+    <!-- Connected geometric N-trace paths -->
+    <path
+      d="M8 23.5V8.5L24 23.5V8.5"
+      stroke="var(--ink-primary)"
+      stroke-width="2.1"
+      stroke-linecap="square"
+      stroke-linejoin="bevel"
+    />
+    <!-- Subtle diagonal signal overlay trace -->
+    <path
+      d="M8 8.5L16 16L24 23.5"
+      stroke="var(--accent-blue)"
+      stroke-width="1.6"
+      stroke-linecap="square"
+      opacity="0.95"
+    />
+    <!-- Terminal nodes representing connected system states -->
+    <circle cx="8" cy="23.5" r="2.6" fill="var(--bg-paper)" stroke="var(--ink-secondary)" stroke-width="1.6" />
+    <circle cx="8" cy="8.5" r="2.6" fill="var(--accent-blue)" />
+    <circle cx="24" cy="23.5" r="2.6" fill="var(--accent-blue)" />
+    <circle cx="24" cy="8.5" r="2.6" fill="var(--bg-paper)" stroke="var(--ink-primary)" stroke-width="1.6" />
+  </svg>
+  {showWordmark && (
+    <span class="font-sans text-[0.92rem] font-semibold tracking-[0.16em] uppercase text-[var(--ink-primary)] leading-none">
+      NEXTRACE
+    </span>
+  )}
+</span>

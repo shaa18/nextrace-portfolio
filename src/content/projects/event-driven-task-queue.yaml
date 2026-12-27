@@ -1,0 +1,21 @@
+code: "SYS-05"
+title: "[TEMPLATE] Event-Driven Task Queue & Retry Service"
+domain: "Backend & Software Systems"
+problem: "Isolating slow asynchronous jobs from user-facing APIs with idempotency keys, dead-letter inspection, and predictable retry backoff."
+technologies:
+  - "TypeScript"
+  - "Node.js"
+  - "PostgreSQL"
+  - "Message Queue"
+status: "in-progress"
+visibility: "archived"
+ownership: "personal"
+featured: false
+featuredCaseStudy: false
+order: 5
+date: 2026-07-15
+caseStudySlug: ""
+repositoryUrl: ""
+liveUrl: ""
+diagramKind: "distributed"
+isTemplatePlaceholder: true

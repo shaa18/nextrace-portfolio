@@ -1,0 +1,42 @@
+---
+interface Decision {
+  decision: string;
+  rationale: string;
+  tradeoff: string;
+  revisitWhen?: string;
+}
+
+interface Props {
+  decisions: Decision[];
+}
+
+const { decisions } = Astro.props;
+---
+
+{decisions.length > 0 && (
+  <div class="my-6 ss-table-wrap rounded-[2px]">
+    <table>
+      <caption class="sr-only">Technical decisions, rationale, trade-offs, and revisit triggers</caption>
+      <thead>
+        <tr>
+          <th scope="col">Decision</th>
+          <th scope="col">Rationale</th>
+          <th scope="col">Accepted Trade-off</th>
+          <th scope="col">Revisit Trigger</th>
+        </tr>
+      </thead>
+      <tbody>
+        {decisions.map((d) => (
+          <tr>
+            <td class="font-medium text-[var(--ink-primary)] min-w-[160px]">{d.decision}</td>
+            <td class="text-[var(--ink-secondary)] min-w-[180px]">{d.rationale}</td>
+            <td class="text-[var(--ink-secondary)] min-w-[160px]">{d.tradeoff}</td>
+            <td class="font-mono text-[0.75rem] text-[var(--ink-secondary)] min-w-[150px]">
+              {d.revisitWhen || '—'}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+)}

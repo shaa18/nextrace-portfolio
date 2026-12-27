@@ -1,0 +1,405 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import StatusBadge from '@/components/projects/StatusBadge.astro';
+import TechTag from '@/components/projects/TechTag.astro';
+import ActionLink from '@/components/ui/ActionLink.astro';
+import InsightCallout from '@/components/case-study/InsightCallout.astro';
+import ConstraintsLedger from '@/components/case-study/ConstraintsLedger.astro';
+import AlternativesTable from '@/components/case-study/AlternativesTable.astro';
+import DecisionMatrix from '@/components/case-study/DecisionMatrix.astro';
+import WorkflowDiagram from '@/components/case-study/WorkflowDiagram.astro';
+import ProjectTimeline from '@/components/case-study/ProjectTimeline.astro';
+import ProjectSchematic from '@/components/diagrams/ProjectSchematic.astro';
+import {
+  CAPABILITY_STATE_META,
+  formatMonthYear,
+  OWNERSHIP_LABELS,
+} from '@/utils/content';
+import { buildArticleSchema } from '@/utils/seo';
+import { withBase } from '@/utils/withBase';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects'))
+    .filter((pr) => pr.data.visibility === 'active')
+    .sort((a, b) => a.data.order - b.data.order);
+  const caseStudies = await getCollection('caseStudies');
+
+  // Only emit routes for ACTIVE projects (archived template case studies stay off public site & sitemap)
+  return projects.map((project) => {
+    const matchedStudy = project.data.caseStudySlug
+      ? caseStudies.find((s) => s.data.projectSlug === project.data.caseStudySlug)
+      : undefined;
+
+    return {
+      params: { slug: project.data.caseStudySlug || project.id },
+      props: {
+        project,
+        study: matchedStudy ?? null,
+        orderedProjects: projects,
+      },
+    };
+  });
+}
+
+const { project, study, orderedProjects } = Astro.props;
+const p = project.data;
+const d = study?.data ?? null;
+
+const rendered = study ? await render(study) : null;
+const Content = rendered?.Content ?? null;
+const tocHeadings = rendered ? rendered.headings.filter((h) => h.depth === 2) : [];
+
+const currentSlug = p.caseStudySlug || project.id;
+const currentIndex = orderedProjects.findIndex(
+  (pr) => (pr.data.caseStudySlug || pr.id) === currentSlug
+);
+const prevProject = currentIndex > 0 ? orderedProjects[currentIndex - 1] : null;
+const nextProject =
+  currentIndex >= 0 && currentIndex < orderedProjects.length - 1
+    ? orderedProjects[currentIndex + 1]
+    : null;
+
+const profileEntry = await getEntry('profile', 'site');
+const profile = profileEntry!.data;
+const hasMermaid = Boolean(study?.body && study.body.includes('```mermaid'));
+
+const hasArtifacts = Boolean(
+  d &&
+    (d.workflowSteps.length > 0 ||
+      d.constraints.length > 0 ||
+      d.alternatives.length > 0 ||
+      d.decisions.length > 0 ||
+      d.timeline.length > 0)
+);
+
+const pageDescription = d?.subtitle || p.summary || p.problem;
+
+const articleJsonLd = buildArticleSchema({
+  headline: p.title,
+  description: pageDescription,
+  url: new URL(withBase(`/systems/${currentSlug}/`), Astro.site || Astro.url.origin).toString(),
+  authorName: profile.name,
+  datePublished: p.date.toISOString(),
+  dateModified: p.updated?.toISOString(),
+});
+---
+
+<BaseLayout
+  title={`${p.code}: ${p.title}`}
+  description={pageDescription}
+  ogType="article"
+  jsonLd={articleJsonLd}
+  hasMermaid={hasMermaid}
+>
+  <article>
+    <!-- Dossier Header -->
+    <header class="py-10 sm:py-14 border-b border-[var(--rule-hairline)] bg-[var(--bg-surface)]">
+      <div class="ss-container">
+        <a
+          href={withBase('/systems/')}
+          class="inline-flex items-center gap-1.5 font-mono text-[0.72rem] uppercase tracking-[0.05em] text-[var(--ink-secondary)] hover:text-[var(--accent-blue)] no-underline mb-6"
+        >
+          <span aria-hidden="true">←</span> Back to Systems
+        </a>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-8">
+            <div class="flex flex-wrap items-center gap-2.5 mb-4">
+              <span class="font-mono text-[0.74rem] font-medium text-[var(--accent-blue)]">
+                {p.code}
+              </span>
+              <span class="font-mono text-[0.68rem] uppercase tracking-[0.06em] text-[var(--ink-secondary)]">
+                {p.domain}
+              </span>
+              <StatusBadge status={p.status} />
+              {p.ownership && (
+                <span class="font-mono text-[0.68rem] text-[var(--ink-secondary)]">
+                  {OWNERSHIP_LABELS[p.ownership]}
+                </span>
+              )}
+              {(p.isTemplatePlaceholder || d?.isTemplatePlaceholder) && (
+                <span class="ss-template-tag">Pending Evidence</span>
+              )}
+            </div>
+
+            <h1 class="font-display text-[clamp(1.95rem,3.6vw,2.85rem)] font-medium leading-[1.12] m-0">
+              {p.title}
+            </h1>
+
+            <p class="mt-4 mb-0 text-[1.02rem] text-[var(--ink-secondary)] leading-relaxed max-w-[64ch]">
+              {pageDescription}
+            </p>
+
+            {p.technologies.length > 0 && (
+              <div class="mt-5 flex flex-wrap gap-1.5">
+                {p.technologies.map((tech) => (
+                  <TechTag label={tech} />
+                ))}
+              </div>
+            )}
+
+            {(p.repositoryUrl || p.liveUrl) && (
+              <div class="mt-6 flex flex-wrap gap-3">
+                {p.repositoryUrl && (
+                  <ActionLink href={p.repositoryUrl} variant="secondary" external>
+                    Source Repository
+                  </ActionLink>
+                )}
+                {p.liveUrl && (
+                  <ActionLink href={p.liveUrl} variant="primary" external>
+                    Live Artifact
+                  </ActionLink>
+                )}
+              </div>
+            )}
+          </div>
+
+          <!-- Right Meta Spec Sheet -->
+          <div class="lg:col-span-4 border border-[var(--rule-hairline)] bg-[var(--bg-paper)] p-5 rounded-[2px]">
+            <div class="flex items-center justify-between pb-3 mb-3 border-b border-[var(--rule-hairline)]">
+              <span class="ss-label-mono">Dossier Spec</span>
+              <ProjectSchematic kind={p.diagramKind} class="w-16" />
+            </div>
+            <dl class="m-0 space-y-2.5 text-[0.82rem]">
+              <div class="flex justify-between gap-4">
+                <dt class="font-mono text-[0.68rem] uppercase text-[var(--ink-secondary)]">Format</dt>
+                <dd class="m-0 text-right font-mono text-[0.74rem] text-[var(--ink-primary)]">
+                  {study ? 'Full Case Study' : 'Concise Dossier'}
+                </dd>
+              </div>
+              {d?.role && (
+                <div class="flex justify-between gap-4">
+                  <dt class="font-mono text-[0.68rem] uppercase text-[var(--ink-secondary)]">Role</dt>
+                  <dd class="m-0 text-right text-[var(--ink-primary)]">{d.role}</dd>
+                </div>
+              )}
+              {d?.timeframe && (
+                <div class="flex justify-between gap-4">
+                  <dt class="font-mono text-[0.68rem] uppercase text-[var(--ink-secondary)]">Timeframe</dt>
+                  <dd class="m-0 text-right text-[var(--ink-primary)]">{d.timeframe}</dd>
+                </div>
+              )}
+              <div class="flex justify-between gap-4">
+                <dt class="font-mono text-[0.68rem] uppercase text-[var(--ink-secondary)]">Updated</dt>
+                <dd class="m-0 text-right font-mono text-[0.74rem] text-[var(--ink-primary)]">
+                  {formatMonthYear(p.updated || p.date)}
+                </dd>
+              </div>
+              {d?.readingScope && (
+                <div class="flex justify-between gap-4">
+                  <dt class="font-mono text-[0.68rem] uppercase text-[var(--ink-secondary)]">Focus</dt>
+                  <dd class="m-0 text-right text-[var(--ink-primary)]">{d.readingScope}</dd>
+                </div>
+              )}
+            </dl>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Body -->
+    <div class="py-12 sm:py-16">
+      <div class="ss-container">
+        {study && Content ? (
+          <div class="ss-monograph-grid">
+            <!-- Left Sticky TOC -->
+            <aside class="lg:sticky lg:top-20">
+              <details
+                id="ss-case-toc"
+                class="border border-[var(--rule-hairline)] lg:border-0 bg-[var(--bg-surface)] lg:bg-transparent p-3.5 lg:p-0 rounded-[2px]"
+              >
+                <summary class="font-mono text-[0.7rem] uppercase tracking-[0.08em] text-[var(--accent-blue)] cursor-pointer lg:cursor-default list-none select-none pb-2 lg:border-b lg:border-[var(--rule-hairline)] flex items-center justify-between gap-2">
+                  <span>Contents ({tocHeadings.length})</span>
+                  <span aria-hidden="true" class="lg:hidden text-[var(--ink-secondary)]">▾</span>
+                </summary>
+                <nav aria-label="Case study sections" class="mt-2.5">
+                  <ol class="list-none m-0 p-0 space-y-1.5 font-mono text-[0.71rem]">
+                    {tocHeadings.map((h) => (
+                      <li>
+                        <a
+                          href={`#${h.slug}`}
+                          class="block py-0.5 text-[var(--ink-secondary)] hover:text-[var(--accent-blue)] no-underline leading-snug"
+                        >
+                          {h.text}
+                        </a>
+                      </li>
+                    ))}
+                    {hasArtifacts && (
+                      <li class="pt-1.5 mt-1.5 border-t border-[var(--rule-hairline)]">
+                        <a
+                          href="#artifacts"
+                          class="block py-0.5 text-[var(--accent-orange-ink)] hover:text-[var(--accent-blue)] no-underline leading-snug"
+                        >
+                          Appendix: Ledgers &amp; Tables
+                        </a>
+                      </li>
+                    )}
+                  </ol>
+                </nav>
+              </details>
+            </aside>
+
+            <!-- Primary Reading Column -->
+            <div class="min-w-0">
+              <InsightCallout label="Status & Evidence Note" tone={p.status === 'completed' ? 'blue' : 'orange'}>
+                {d!.statusNote}
+              </InsightCallout>
+
+              {d!.keyTakeaway && (
+                <InsightCallout label="Core Architectural Takeaway" tone="blue">
+                  {d!.keyTakeaway}
+                </InsightCallout>
+              )}
+
+              <div class="ss-prose mt-6">
+                <Content />
+              </div>
+
+              {hasArtifacts && (
+                <section id="artifacts" class="mt-12 pt-8 border-t border-[var(--rule-strong)] scroll-mt-24">
+                  <p class="ss-section-index mb-1">
+                    <span aria-hidden="true">§</span>
+                    <span>Appendix · Structured Artifacts</span>
+                  </p>
+                  <h2 class="font-display text-[1.5rem] font-medium m-0 mb-5 text-[var(--ink-primary)]">
+                    Engineering ledgers &amp; visual references
+                  </h2>
+
+                  {d!.workflowSteps.length > 0 && (
+                    <WorkflowDiagram steps={d!.workflowSteps} title="High-Level System Workflow" />
+                  )}
+                  {d!.constraints.length > 0 && (
+                    <ConstraintsLedger constraints={d!.constraints} />
+                  )}
+                  {d!.alternatives.length > 0 && (
+                    <div class="my-8">
+                      <p class="ss-label-mono mb-2 mt-0">Comparison — Evaluated Alternatives</p>
+                      <AlternativesTable alternatives={d!.alternatives} />
+                    </div>
+                  )}
+                  {d!.decisions.length > 0 && (
+                    <div class="my-8">
+                      <p class="ss-label-mono mb-2 mt-0">Ledger — Key Decisions &amp; Trade-offs</p>
+                      <DecisionMatrix decisions={d!.decisions} />
+                    </div>
+                  )}
+                  {d!.timeline.length > 0 && (
+                    <ProjectTimeline phases={d!.timeline} />
+                  )}
+                </section>
+              )}
+            </div>
+          </div>
+        ) : (
+          <div class="ss-monograph-grid">
+            {/* Concise Project Dossier (No fictional case study fabricated) */}
+            <div class="flex lg:flex-col gap-2 flex-wrap">
+              <span class="ss-section-index">
+                <span aria-hidden="true">§</span>
+                <span>01</span>
+              </span>
+              <span class="font-mono text-[0.74rem] uppercase tracking-[0.06em] text-[var(--ink-primary)] font-medium">
+                Dossier Scope
+              </span>
+            </div>
+
+            <div class="max-w-[68ch] space-y-6">
+              <InsightCallout label="Evidence Status" tone="orange">
+                A full 13-section case study has intentionally not been published yet because verified repository code, architecture notes, and implementation evidence have not been supplied for this project. No features, stacks, or metrics have been fabricated.
+              </InsightCallout>
+
+              <section>
+                <h2 class="font-display text-[1.45rem] font-medium m-0 mb-2">Problem Statement</h2>
+                <p class="m-0 text-[0.98rem] text-[var(--ink-primary)] leading-relaxed">
+                  {p.problem}
+                </p>
+              </section>
+
+              {p.capabilities.length > 0 && (
+                <section>
+                  <h2 class="font-display text-[1.45rem] font-medium m-0 mb-3">Documented Capabilities</h2>
+                  <ul class="list-none m-0 p-0 border border-[var(--rule-hairline)] bg-[var(--bg-surface)] divide-y divide-[var(--rule-hairline)] rounded-[2px]">
+                    {p.capabilities.map((cap) => {
+                      const stateMeta = CAPABILITY_STATE_META[cap.state];
+                      return (
+                        <li class="px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+                          <span class="text-[0.92rem] text-[var(--ink-primary)]">{cap.label}</span>
+                          <span
+                            class="font-mono text-[0.66rem] uppercase tracking-[0.05em] px-2 py-0.5 rounded-[2px] border border-[var(--rule-hairline)]"
+                            style={`color:${stateMeta.ink}; background-color:${stateMeta.bg};`}
+                          >
+                            {stateMeta.label}
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </section>
+              )}
+
+              {p.missingEvidence.length > 0 && (
+                <section class="border border-[var(--rule-hairline)] bg-[var(--bg-surface)] p-5 rounded-[2px]">
+                  <h2 class="ss-label-mono mt-0 mb-3 text-[var(--ink-primary)]">
+                    Pending Confirmation / Evidence Needed for Full Case Study
+                  </h2>
+                  <ul class="m-0 pl-5 list-square space-y-1.5 text-[0.9rem] text-[var(--ink-secondary)] leading-relaxed">
+                    {p.missingEvidence.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+            </div>
+          </div>
+        )}
+
+        <!-- Previous / Next Project Navigation -->
+        {(prevProject || nextProject) && (
+          <nav
+            aria-label="Adjacent systems"
+            class="mt-14 pt-6 border-t border-[var(--rule-hairline)] grid grid-cols-1 sm:grid-cols-2 gap-4"
+          >
+            <div>
+              {prevProject && (
+                <a
+                  href={withBase(`/systems/${prevProject.data.caseStudySlug || prevProject.id}/`)}
+                  class="block p-4 border border-[var(--rule-hairline)] bg-[var(--bg-surface)] rounded-[2px] no-underline hover:border-[var(--accent-blue)] transition-colors"
+                >
+                  <span class="font-mono text-[0.68rem] uppercase tracking-[0.06em] text-[var(--ink-secondary)]">
+                    ← Previous System
+                  </span>
+                  <span class="block mt-1 font-display text-[1.08rem] text-[var(--ink-primary)]">
+                    {prevProject.data.title}
+                  </span>
+                </a>
+              )}
+            </div>
+            <div class="sm:text-right">
+              {nextProject && (
+                <a
+                  href={withBase(`/systems/${nextProject.data.caseStudySlug || nextProject.id}/`)}
+                  class="block p-4 border border-[var(--rule-hairline)] bg-[var(--bg-surface)] rounded-[2px] no-underline hover:border-[var(--accent-blue)] transition-colors"
+                >
+                  <span class="font-mono text-[0.68rem] uppercase tracking-[0.06em] text-[var(--ink-secondary)]">
+                    Next System →
+                  </span>
+                  <span class="block mt-1 font-display text-[1.08rem] text-[var(--ink-primary)]">
+                    {nextProject.data.title}
+                  </span>
+                </a>
+              )}
+            </div>
+          </nav>
+        )}
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<script>
+  const toc = document.getElementById('ss-case-toc') as HTMLDetailsElement | null;
+  if (toc && window.matchMedia('(min-width: 1024px)').matches) {
+    toc.open = true;
+  }
+</script>

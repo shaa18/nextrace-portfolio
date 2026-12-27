@@ -1,0 +1,22 @@
+code: "SYS-01"
+title: "[TEMPLATE] Resilient Deployment & Observability Blueprint"
+domain: "Cloud & DevOps"
+problem: "Standardizing repeatable service deployments, rollback paths, and health signals for a multi-service environment without heavy platform overhead."
+technologies:
+  - "Docker"
+  - "GitHub Actions"
+  - "Terraform"
+  - "OpenTelemetry"
+status: "experiment"
+visibility: "archived"
+ownership: "personal"
+featured: false
+featuredCaseStudy: false
+order: 1
+date: 2026-10-12
+updated: 2026-12-01
+caseStudySlug: "resilient-deployment-blueprint"
+repositoryUrl: ""
+liveUrl: ""
+diagramKind: "pipeline"
+isTemplatePlaceholder: true

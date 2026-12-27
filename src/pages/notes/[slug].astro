@@ -1,0 +1,253 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { estimateReadingMinutes, formatEditorialDate, NOTE_CATEGORY_LABELS } from '@/utils/content';
+import { buildArticleSchema } from '@/utils/seo';
+import { withBase } from '@/utils/withBase';
+
+export async function getStaticPaths() {
+  const notes = (await getCollection('fieldNotes'))
+    .filter((n) => !n.data.draft)
+    .sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
+
+  const activeProjects = (await getCollection('projects')).filter(
+    (p) => p.data.visibility === 'active'
+  );
+
+  return notes.map((note, idx) => {
+    const related = notes
+      .filter((other) => other.id !== note.id)
+      .map((other) => {
+        const sharedTags = other.data.tags.filter((t) => note.data.tags.includes(t)).length;
+        const sameCategory = other.data.category === note.data.category ? 2 : 0;
+        return { note: other, score: sameCategory + sharedTags };
+      })
+      .filter((item) => item.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 2)
+      .map((item) => item.note);
+
+    const linkedProjects = note.data.relatedProjects
+      .map((slug) => activeProjects.find((p) => p.id === slug || p.data.caseStudySlug === slug))
+      .filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+    return {
+      params: { slug: note.id },
+      props: {
+        note,
+        prevNote: idx > 0 ? notes[idx - 1] : null,
+        nextNote: idx < notes.length - 1 ? notes[idx + 1] : null,
+        relatedNotes: related,
+        linkedProjects,
+      },
+    };
+  });
+}
+
+const { note, prevNote, nextNote, relatedNotes, linkedProjects } = Astro.props;
+const { Content, headings } = await render(note);
+const minutes = note.data.readingTime || estimateReadingMinutes(note.body || '');
+const hasMermaid = (note.body || '').includes('```mermaid');
+const toc = headings.filter((h) => h.depth === 2);
+
+const profileEntry = await getEntry('profile', 'site');
+const profile = profileEntry!.data;
+
+const jsonLd = buildArticleSchema({
+  headline: note.data.title,
+  description: note.data.summary,
+  url: new URL(withBase(`/notes/${note.id}/`), Astro.site || Astro.url.origin).toString(),
+  authorName: profile.name,
+  datePublished: note.data.publishedAt.toISOString(),
+  dateModified: note.data.updatedAt?.toISOString(),
+});
+---
+
+<BaseLayout
+  title={note.data.title}
+  description={note.data.summary}
+  ogType="article"
+  jsonLd={jsonLd}
+  hasMermaid={hasMermaid}
+>
+  <article>
+    <header class="py-10 sm:py-14 border-b border-[var(--rule-hairline)] bg-[var(--bg-surface)]">
+      <div class="ss-container">
+        <a
+          href={withBase('/notes/')}
+          class="inline-flex items-center gap-1.5 font-mono text-[0.72rem] uppercase tracking-[0.05em] text-[var(--ink-secondary)] hover:text-[var(--accent-blue)] no-underline mb-6"
+        >
+          <span aria-hidden="true">←</span> Back to Research &amp; Insights
+        </a>
+
+        <div class="ss-monograph-grid">
+          <div class="flex lg:flex-col flex-wrap gap-x-4 gap-y-1 font-mono text-[0.71rem] text-[var(--ink-secondary)] lg:pt-1">
+            {note.data.code && (
+              <span class="text-[var(--accent-blue)] font-medium">{note.data.code}</span>
+            )}
+            <span class="uppercase tracking-[0.05em] text-[var(--accent-orange-ink)]">
+              {NOTE_CATEGORY_LABELS[note.data.category]}
+            </span>
+            <time datetime={note.data.publishedAt.toISOString()}>
+              {formatEditorialDate(note.data.publishedAt)}
+            </time>
+            <span>{minutes} min read</span>
+          </div>
+
+          <div class="max-w-[70ch]">
+            {(note.data.contentLabel || note.data.isTemplatePlaceholder) && (
+              <div class="flex flex-wrap gap-2 mb-3">
+                {note.data.contentLabel && (
+                  <span class="font-mono text-[0.65rem] uppercase tracking-[0.06em] px-2 py-0.5 border border-[var(--rule-strong)] bg-[var(--bg-inset)] text-[var(--ink-secondary)] rounded-[2px]">
+                    {note.data.contentLabel}
+                  </span>
+                )}
+                {note.data.isTemplatePlaceholder && (
+                  <span class="ss-template-tag">Template</span>
+                )}
+              </div>
+            )}
+            <h1 class="font-display text-[clamp(1.95rem,3.6vw,2.75rem)] font-medium leading-[1.12] m-0">
+              {note.data.title}
+            </h1>
+            <p class="mt-4 mb-0 text-[1.06rem] text-[var(--ink-secondary)] leading-relaxed">
+              {note.data.summary}
+            </p>
+            {note.data.tags.length > 0 && (
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                {note.data.tags.map((tag) => (
+                  <span class="font-mono text-[0.68rem] text-[var(--ink-secondary)] bg-[var(--bg-inset)] border border-[var(--rule-hairline)] px-1.5 py-0.5 rounded-[2px]">
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+            )}
+            {note.data.coverImage && (
+              <figure class="mt-6 m-0 border border-[var(--rule-hairline)] bg-[var(--bg-paper)] p-2 rounded-[2px]">
+                <img
+                  src={withBase(note.data.coverImage)}
+                  alt={note.data.title}
+                  class="w-full h-auto block"
+                  loading="lazy"
+                />
+              </figure>
+            )}
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="py-12 sm:py-16">
+      <div class="ss-container">
+        <div class="ss-monograph-grid">
+          <aside class="lg:sticky lg:top-20">
+            {toc.length > 0 && (
+              <details
+                id="ss-note-toc"
+                class="border border-[var(--rule-hairline)] lg:border-0 bg-[var(--bg-surface)] lg:bg-transparent p-3.5 lg:p-0 rounded-[2px]"
+              >
+                <summary class="font-mono text-[0.7rem] uppercase tracking-[0.08em] text-[var(--accent-blue)] cursor-pointer lg:cursor-default list-none select-none pb-2 lg:border-b lg:border-[var(--rule-hairline)] flex items-center justify-between gap-2">
+                  <span>In this entry</span>
+                  <span aria-hidden="true" class="lg:hidden text-[var(--ink-secondary)]">▾</span>
+                </summary>
+                <nav aria-label="Article sections" class="mt-2.5">
+                  <ol class="list-none m-0 p-0 space-y-1.5 font-mono text-[0.7rem]">
+                    {toc.map((h) => (
+                      <li>
+                        <a href={`#${h.slug}`} class="text-[var(--ink-secondary)] hover:text-[var(--accent-blue)] no-underline leading-snug block py-0.5">
+                          {h.text}
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+              </details>
+            )}
+          </aside>
+
+          <div>
+            <div class="ss-prose">
+              <Content />
+            </div>
+
+            {linkedProjects.length > 0 && (
+              <section class="mt-12 pt-6 border-t border-[var(--rule-hairline)] max-w-[68ch]">
+                <p class="ss-label-mono mt-0 mb-3 text-[var(--accent-blue)]">Related Systems</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {linkedProjects.map((proj) => (
+                    <a
+                      href={withBase(`/systems/${proj.data.caseStudySlug || proj.id}/`)}
+                      class="block p-4 border border-[var(--rule-hairline)] bg-[var(--bg-surface)] rounded-[2px] no-underline hover:border-[var(--accent-blue)] transition-colors"
+                    >
+                      <span class="font-mono text-[0.65rem] uppercase tracking-[0.05em] text-[var(--accent-blue)]">
+                        {proj.data.code} · {proj.data.domain}
+                      </span>
+                      <span class="block mt-1 font-display text-[1.06rem] text-[var(--ink-primary)] leading-snug">
+                        {proj.data.title}
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {relatedNotes.length > 0 && (
+              <section class="mt-12 pt-6 border-t border-[var(--rule-hairline)] max-w-[68ch]">
+                <p class="ss-label-mono mt-0 mb-3 text-[var(--accent-blue)]">Related Research &amp; Insights</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {relatedNotes.map((rel) => (
+                    <a
+                      href={withBase(`/notes/${rel.id}/`)}
+                      class="block p-4 border border-[var(--rule-hairline)] bg-[var(--bg-surface)] rounded-[2px] no-underline hover:border-[var(--accent-blue)] transition-colors"
+                    >
+                      <span class="font-mono text-[0.65rem] uppercase tracking-[0.05em] text-[var(--accent-orange-ink)]">
+                        {NOTE_CATEGORY_LABELS[rel.data.category]}
+                      </span>
+                      <span class="block mt-1 font-display text-[1.06rem] text-[var(--ink-primary)] leading-snug">
+                        {rel.data.title}
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {(prevNote || nextNote) && (
+              <nav aria-label="Adjacent entries" class="mt-10 pt-6 border-t border-[var(--rule-hairline)] grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-[68ch]">
+                <div>
+                  {prevNote && (
+                    <a
+                      href={withBase(`/notes/${prevNote.id}/`)}
+                      class="block p-4 border border-[var(--rule-hairline)] bg-[var(--bg-surface)] rounded-[2px] no-underline hover:border-[var(--accent-blue)]"
+                    >
+                      <span class="font-mono text-[0.66rem] uppercase text-[var(--ink-secondary)]">← Newer Entry</span>
+                      <span class="block mt-1 font-display text-[1.05rem] text-[var(--ink-primary)]">{prevNote.data.title}</span>
+                    </a>
+                  )}
+                </div>
+                <div class="sm:text-right">
+                  {nextNote && (
+                    <a
+                      href={withBase(`/notes/${nextNote.id}/`)}
+                      class="block p-4 border border-[var(--rule-hairline)] bg-[var(--bg-surface)] rounded-[2px] no-underline hover:border-[var(--accent-blue)]"
+                    >
+                      <span class="font-mono text-[0.66rem] uppercase text-[var(--ink-secondary)]">Older Entry →</span>
+                      <span class="block mt-1 font-display text-[1.05rem] text-[var(--ink-primary)]">{nextNote.data.title}</span>
+                    </a>
+                  )}
+                </div>
+              </nav>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<script>
+  const toc = document.getElementById('ss-note-toc') as HTMLDetailsElement | null;
+  if (toc && window.matchMedia('(min-width: 1024px)').matches) {
+    toc.open = true;
+  }
+</script>

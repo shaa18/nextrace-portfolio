@@ -1,0 +1,38 @@
+code: "SYS-04"
+title: "MindAura — Burnout Detection"
+domain: "AI & Machine Learning"
+problem: "Surfacing behavioral and sentiment burnout-risk signals alongside interpretable wellness insights through an accessible dashboard instead of opaque black-box predictions."
+summary: "Documented full-stack AI/ML burnout-detection & wellness platform combining a FastAPI inference backend, React/Tailwind/Chart.js dashboard, explainable insights, and scheduled wellness reports. Public repo currently hosts the architecture README and demo video."
+capabilities:
+  - label: "Architecture documentation, pipeline design & interface preview screenshots"
+    state: "implemented"
+  - label: "Recorded walkthrough video demo (YouTube)"
+    state: "implemented"
+  - label: "Source code directories (frontend/ & backend/) in public GitHub repository"
+    state: "planned"
+missingEvidence:
+  - "Push frontend/ and backend/ source code to the public GitHub repo (currently contains README.md and node_modules/)"
+  - "Remove committed node_modules/ via .gitignore"
+  - "Dataset provenance, privacy/non-clinical framing & verified evaluation logs"
+technologies:
+  - "Python"
+  - "FastAPI"
+  - "React"
+  - "Tailwind CSS"
+  - "Chart.js"
+  - "Scikit-learn"
+  - "NLTK"
+  - "Transformers"
+  - "SQLite"
+status: "experiment"
+visibility: "active"
+featured: true
+featuredCaseStudy: false
+order: 4
+date: 2026-07-21
+updated: 2026-07-21
+caseStudySlug: "mindaura-burnout-detection"
+repositoryUrl: "https://github.com/shaa18/MindAura--AI-powered-Burnout-detection-and-Wellness"
+liveUrl: "https://youtu.be/PcRpeq2zn9E"
+diagramKind: "ml-loop"
+isTemplatePlaceholder: false

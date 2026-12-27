@@ -1,0 +1,53 @@
+---
+interface Alternative {
+  approach: string;
+  strengths: string;
+  weaknesses: string;
+  verdict: 'selected' | 'rejected' | 'deferred';
+}
+
+interface Props {
+  alternatives: Alternative[];
+}
+
+const { alternatives } = Astro.props;
+
+const verdictStyle = {
+  selected: 'color: var(--status-done-ink); background: var(--status-done-bg);',
+  rejected: 'color: var(--ink-secondary); background: var(--bg-inset);',
+  deferred: 'color: var(--status-exp-ink); background: var(--status-exp-bg);',
+};
+---
+
+{alternatives.length > 0 && (
+  <div class="my-6 ss-table-wrap rounded-[2px]">
+    <table>
+      <caption class="sr-only">Comparison of evaluated alternative technical approaches</caption>
+      <thead>
+        <tr>
+          <th scope="col">Approach</th>
+          <th scope="col">Strengths</th>
+          <th scope="col">Weaknesses / Risks</th>
+          <th scope="col">Verdict</th>
+        </tr>
+      </thead>
+      <tbody>
+        {alternatives.map((alt) => (
+          <tr>
+            <td class="font-medium text-[var(--ink-primary)] min-w-[160px]">{alt.approach}</td>
+            <td class="text-[var(--ink-secondary)] min-w-[180px]">{alt.strengths}</td>
+            <td class="text-[var(--ink-secondary)] min-w-[180px]">{alt.weaknesses}</td>
+            <td>
+              <span
+                class="inline-block font-mono text-[0.66rem] uppercase tracking-[0.06em] px-2 py-0.5 rounded-[2px] border border-[var(--rule-hairline)] whitespace-nowrap"
+                style={verdictStyle[alt.verdict]}
+              >
+                {alt.verdict}
+              </span>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+)}

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#141716"/>
+  <!-- Hairline architectural frame -->
+  <rect x="36" y="36" width="1128" height="558" stroke="#2D3330" stroke-width="2"/>
+  <line x1="36" y1="112" x2="1164" y2="112" stroke="#2D3330" stroke-width="1.5"/>
+  <line x1="836" y1="112" x2="836" y2="594" stroke="#2D3330" stroke-width="1.5"/>
+
+  <!-- Subtle drafting grid right panel -->
+  <g opacity="0.45">
+    <line x1="918" y1="112" x2="918" y2="594" stroke="#2D3330" stroke-width="1"/>
+    <line x1="1000" y1="112" x2="1000" y2="594" stroke="#2D3330" stroke-width="1"/>
+    <line x1="1082" y1="112" x2="1082" y2="594" stroke="#2D3330" stroke-width="1"/>
+    <line x1="836" y1="232" x2="1164" y2="232" stroke="#2D3330" stroke-width="1"/>
+    <line x1="836" y1="352" x2="1164" y2="352" stroke="#2D3330" stroke-width="1"/>
+    <line x1="836" y1="472" x2="1164" y2="472" stroke="#2D3330" stroke-width="1"/>
+  </g>
+
+  <!-- NEXTRACE Mark & Wordmark -->
+  <g transform="translate(68 54)">
+    <path d="M8 29V7L30 29V7" stroke="#E8EAE6" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="bevel"/>
+    <path d="M8 7L30 29" stroke="#7CA6E8" stroke-width="2.2" stroke-linecap="square"/>
+    <circle cx="8" cy="29" r="3" fill="#141716" stroke="#A5AEA9" stroke-width="1.8"/>
+    <circle cx="8" cy="7" r="3.2" fill="#7CA6E8"/>
+    <circle cx="30" cy="29" r="3.2" fill="#7CA6E8"/>
+    <circle cx="30" cy="7" r="3" fill="#141716" stroke="#E8EAE6" stroke-width="1.8"/>
+  </g>
+  <text x="122" y="81" font-family="Arial, sans-serif" font-weight="600" font-size="22" letter-spacing="4" fill="#E8EAE6">NEXTRACE</text>
+  <text x="1132" y="79" text-anchor="end" font-family="Consolas, monospace" font-size="13" letter-spacing="1.8" fill="#A5AEA9">ENGINEERING · TECHNOLOGY · PRODUCT THINKING</text>
+
+  <!-- Focal Identity -->
+  <text x="68" y="210" font-family="Consolas, monospace" font-size="14" letter-spacing="2" fill="#7CA6E8">BENGALURU, INDIA</text>
+  <text x="68" y="308" font-family="Georgia, serif" font-size="78" fill="#E8EAE6">Shashank Dadhich<tspan fill="#7CA6E8">.</tspan></text>
+  <text x="68" y="378" font-family="Georgia, serif" font-size="29" fill="#A5AEA9">Understanding systems. Connecting ideas.</text>
+  <text x="68" y="418" font-family="Georgia, serif" font-size="29" fill="#A5AEA9">Building what matters.</text>
+
+  <text x="68" y="514" font-family="Arial, sans-serif" font-size="19" fill="#A5AEA9">Infrastructure · Software · Cloud · Applied AI · Product Thinking</text>
+  <text x="68" y="548" font-family="Consolas, monospace" font-size="13" letter-spacing="1.2" fill="#7C8681">Understanding complexity. Connecting technology. Creating meaningful solutions.</text>
+
+  <!-- Oversized Subtle Trace N Geometry -->
+  <g transform="translate(904 238)">
+    <path d="M0 220V0L192 220V0" stroke="#444D48" stroke-width="2" fill="none"/>
+    <path d="M0 0L192 220" stroke="#7CA6E8" stroke-width="2.6" fill="none"/>
+    <circle cx="0" cy="220" r="8" fill="#141716" stroke="#A5AEA9" stroke-width="2"/>
+    <circle cx="0" cy="0" r="9" fill="#7CA6E8"/>
+    <circle cx="192" cy="220" r="9" fill="#7CA6E8"/>
+    <circle cx="192" cy="0" r="8" fill="#141716" stroke="#E8EAE6" stroke-width="2"/>
+    <line x1="0" y1="110" x2="96" y2="110" stroke="#7C8681" stroke-dasharray="4 4" stroke-width="1.2"/>
+    <line x1="96" y1="110" x2="192" y2="110" stroke="#7C8681" stroke-dasharray="4 4" stroke-width="1.2"/>
+    <circle cx="96" cy="110" r="4.5" fill="#141716" stroke="#7CA6E8" stroke-width="2"/>
+  </g>
+</svg>

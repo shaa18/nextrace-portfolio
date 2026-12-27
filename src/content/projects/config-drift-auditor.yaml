@@ -1,0 +1,21 @@
+code: "SYS-04"
+title: "[TEMPLATE] Configuration Drift & Least-Privilege Auditor"
+domain: "Security"
+problem: "Detecting overly permissive rules and unreviewed configuration changes early inside CI pull requests before rollout."
+technologies:
+  - "Static Analysis"
+  - "Policy Rules"
+  - "GitHub Actions"
+  - "JSON Schema"
+status: "experiment"
+visibility: "archived"
+ownership: "personal"
+featured: false
+featuredCaseStudy: false
+order: 4
+date: 2026-08-22
+caseStudySlug: ""
+repositoryUrl: ""
+liveUrl: ""
+diagramKind: "shield"
+isTemplatePlaceholder: true

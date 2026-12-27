@@ -1,0 +1,12 @@
+type: "certification"
+title: "Google Cloud Professional Cloud Architect"
+organization: "Google Cloud"
+dateStart: "Verified Credential"
+context: "Strengthened cloud architecture fundamentals across reliability, security boundaries, networking, and scalable system design on Google Cloud Platform."
+skills:
+  - "Google Cloud (GCP)"
+  - "Cloud Architecture"
+  - "Security"
+verificationUrl: ""
+order: 6
+isTemplatePlaceholder: false

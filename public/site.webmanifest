@@ -1,0 +1,21 @@
+{
+  "name": "NEXTRACE — Shashank Dadhich",
+  "short_name": "NEXTRACE",
+  "description": "An independent engineering and technology portfolio exploring the intersection of infrastructure, software, cloud, AI and product thinking.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#141716",
+  "theme_color": "#141716",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

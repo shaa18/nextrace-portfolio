@@ -1,0 +1,347 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionIndex from '@/components/ui/SectionIndex.astro';
+import ActionLink from '@/components/ui/ActionLink.astro';
+import StatusBadge from '@/components/projects/StatusBadge.astro';
+import { SKILL_TIER_META } from '@/utils/content';
+import { withBase } from '@/utils/withBase';
+
+const profileEntry = await getEntry('profile', 'site');
+const profile = profileEntry!.data;
+const milestones = (await getCollection('milestones')).sort((a, b) => a.data.order - b.data.order);
+
+const hasLinks = Boolean(
+  profile.links.github || profile.links.linkedin || profile.links.email || profile.links.resumePath
+);
+---
+
+<BaseLayout
+  title="About"
+  description={`Background, career journey, tiered skills, engineering approach, and technical interests for ${profile.name}.`}
+>
+  <!-- Background -->
+  <section class="py-12 sm:py-16 border-b border-[var(--rule-hairline)]">
+    <div class="ss-container">
+      <div class="ss-monograph-grid">
+        <SectionIndex
+          index="01"
+          label="About"
+          meta={profile.location || 'Profile & Background'}
+        />
+
+        <div class="max-w-[64ch]">
+          <div class="flex flex-wrap items-center gap-2.5 mb-4">
+            <span class="font-mono text-[0.72rem] uppercase tracking-[0.06em] text-[var(--accent-blue)]">
+              {profile.name} · {profile.siteName}
+            </span>
+          </div>
+
+          <h1 class="font-display text-[clamp(2.1rem,4.1vw,3.15rem)] font-medium m-0 leading-[1.09] tracking-[-0.025em]">
+            {profile.headline}
+          </h1>
+
+          <div class="mt-8 space-y-5">
+            {profile.introParagraphs.map((para, idx) =>
+              idx === 0 ? (
+                <p class="m-0 text-[1.12rem] sm:text-[1.18rem] leading-[1.64] text-[var(--ink-primary)] border-l-2 border-[var(--accent-blue)] pl-5">
+                  {para}
+                </p>
+              ) : idx === profile.introParagraphs.length - 1 ? (
+                <p class="m-0 pt-4 border-t border-[var(--rule-hairline)] text-[0.98rem] leading-[1.72] text-[var(--ink-secondary)]">
+                  {para}
+                </p>
+              ) : (
+                <p class="m-0 text-[1rem] leading-[1.75] text-[var(--ink-primary)]/95">
+                  {para}
+                </p>
+              )
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Career Journey -->
+  {milestones.length > 0 && (
+    <section class="py-12 sm:py-16 border-b border-[var(--rule-hairline)]">
+      <div class="ss-container">
+        <div class="ss-monograph-grid">
+          <SectionIndex
+            index="02"
+            label="Journey"
+            meta="Confirmed roles, degree & certification"
+          />
+
+          <div>
+            <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+              <h2 class="font-display text-[clamp(1.5rem,2.4vw,1.95rem)] font-medium m-0">
+                Career journey
+              </h2>
+              <ActionLink href="/milestones/" variant="quiet">
+                View full milestones →
+              </ActionLink>
+            </div>
+
+            <ol class="list-none m-0 p-0 grid grid-cols-1 md:grid-cols-3 gap-4">
+              {milestones.slice(0, 3).map((m) => (
+                <li class="border border-[var(--rule-hairline)] bg-[var(--bg-surface)] p-5 rounded-[2px] flex flex-col justify-between gap-3">
+                  <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                      <span class="font-mono text-[0.68rem] uppercase tracking-[0.06em] text-[var(--accent-blue)]">
+                        {m.data.dateStart}{m.data.dateEnd ? ` — ${m.data.dateEnd}` : ''}
+                      </span>
+                      {m.data.isTemplatePlaceholder && (
+                        <span class="ss-template-tag">Pending Detail</span>
+                      )}
+                    </div>
+                    <h3 class="font-display text-[1.16rem] font-medium m-0 text-[var(--ink-primary)] leading-snug">
+                      {m.data.title}
+                    </h3>
+                    <p class="mt-1.5 mb-0 font-mono text-[0.72rem] text-[var(--ink-secondary)]">
+                      {m.data.organization}
+                    </p>
+                  </div>
+                  <p class="m-0 pt-3 border-t border-[var(--rule-hairline)] text-[0.86rem] text-[var(--ink-secondary)] leading-relaxed">
+                    {m.data.context}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Technical Interests -->
+  <section class="py-12 sm:py-16 border-b border-[var(--rule-hairline)]">
+    <div class="ss-container">
+      <div class="ss-monograph-grid">
+        <SectionIndex
+          index="03"
+          label="Interests"
+          meta="Balanced technical footprint"
+        />
+
+        <div>
+          <h2 class="font-display text-[clamp(1.5rem,2.4vw,1.95rem)] font-medium m-0 mb-6">
+            Technical interests across layers
+          </h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-[var(--rule-hairline)]">
+            {profile.positioningAreas.map((area) => (
+              <div class="border-r border-b border-[var(--rule-hairline)] bg-[var(--bg-surface)] p-5">
+                <h3 class="font-sans text-[0.98rem] font-semibold m-0 text-[var(--ink-primary)]">
+                  {area.title}
+                </h3>
+                <p class="mt-2 mb-0 text-[0.88rem] text-[var(--ink-secondary)] leading-relaxed">
+                  {area.focus}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Structured 3-Tier Skills (Evidence-Based, Zero Percentages) -->
+  {profile.skillGroups.length > 0 && (
+    <section class="py-12 sm:py-16 border-b border-[var(--rule-hairline)]">
+      <div class="ss-container">
+        <div class="ss-monograph-grid">
+          <SectionIndex
+            index="04"
+            label="Skills"
+            meta="Evidence-based tiers (no progress bars)"
+          />
+
+          <div>
+            <h2 class="font-display text-[clamp(1.5rem,2.4vw,1.95rem)] font-medium m-0 mb-2">
+              Skills &amp; learning depth
+            </h2>
+            <p class="mt-0 mb-6 text-[0.94rem] text-[var(--ink-secondary)] max-w-[65ch]">
+              Skills are assigned to tiers only when backed by inspected project code or confirmed information. Unverified tiers are held in pending review rather than estimated.
+            </p>
+
+            <div class="flex flex-col gap-4">
+              {profile.skillGroups.map((group) => {
+                const meta = SKILL_TIER_META[group.tier];
+                return (
+                  <div class="border border-[var(--rule-hairline)] bg-[var(--bg-surface)] p-5 rounded-[2px]">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 pb-3 mb-3 border-b border-[var(--rule-hairline)]">
+                      <div class="flex flex-wrap items-baseline gap-2.5">
+                        <span
+                          class="font-mono text-[0.68rem] uppercase tracking-[0.06em] font-medium"
+                          style={`color:${meta.accent};`}
+                        >
+                          {meta.code}
+                        </span>
+                        <h3 class="font-display text-[1.2rem] font-medium m-0 text-[var(--ink-primary)]">
+                          {meta.label}
+                        </h3>
+                      </div>
+                      <span class="font-mono text-[0.68rem] text-[var(--ink-secondary)]">
+                        {group.skills.length} {group.skills.length === 1 ? 'item' : 'items'}
+                      </span>
+                    </div>
+
+                    <p class="mt-0 mb-3 text-[0.86rem] text-[var(--ink-secondary)] leading-relaxed">
+                      {group.description}
+                    </p>
+
+                    {group.skills.length > 0 ? (
+                      <ul class="list-none m-0 p-0 flex flex-wrap gap-2">
+                        {group.skills.map((skill) => (
+                          <li class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[var(--bg-paper)] border border-[var(--rule-hairline)] rounded-[2px]">
+                            <span class="font-sans text-[0.85rem] text-[var(--ink-primary)]">
+                              {skill.name}
+                            </span>
+                            <span class="font-mono text-[0.62rem] uppercase tracking-[0.04em] text-[var(--ink-secondary)] border-l border-[var(--rule-hairline)] pl-1.5">
+                              {skill.domain}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p class="m-0 font-mono text-[0.72rem] text-[var(--ink-secondary)] italic">
+                        Pending repository inspection and confirmation.
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Problem-Solving Approach -->
+  <section class="py-12 sm:py-16 border-b border-[var(--rule-hairline)]">
+    <div class="ss-container">
+      <div class="ss-monograph-grid">
+        <SectionIndex
+          index="05"
+          label="Method"
+          meta="How problems are approached"
+        />
+
+        <div>
+          <h2 class="font-display text-[clamp(1.5rem,2.4vw,1.95rem)] font-medium m-0 mb-6">
+            How I approach engineering problems
+          </h2>
+
+          <ol class="list-none m-0 p-0 grid grid-cols-1 md:grid-cols-2 gap-4">
+            {profile.approachSteps.map((step) => (
+              <li class="border border-[var(--rule-hairline)] bg-[var(--bg-surface)] p-5 rounded-[2px]">
+                <span class="font-mono text-[0.72rem] text-[var(--accent-blue)] font-medium">
+                  STEP {step.index}
+                </span>
+                <h3 class="font-display text-[1.2rem] font-medium mt-1.5 mb-2 text-[var(--ink-primary)]">
+                  {step.title}
+                </h3>
+                <p class="m-0 text-[0.9rem] text-[var(--ink-secondary)] leading-relaxed">
+                  {step.description}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Current Learning Areas -->
+  <section class="py-12 sm:py-16 border-b border-[var(--rule-hairline)]">
+    <div class="ss-container">
+      <div class="ss-monograph-grid">
+        <SectionIndex
+          index="06"
+          label="Explorations"
+          meta="Active topics & questions"
+        />
+
+        <div>
+          <h2 class="font-display text-[clamp(1.5rem,2.4vw,1.95rem)] font-medium m-0 mb-6">
+            Current explorations
+          </h2>
+          <ul class="list-none m-0 p-0 divide-y divide-[var(--rule-hairline)] border-t border-b border-[var(--rule-hairline)]">
+            {profile.currentExplorations.map((exp) => (
+              <li class="py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <div>
+                  <span class="font-mono text-[0.7rem] text-[var(--accent-blue)] mr-2">{exp.id}</span>
+                  <span class="font-medium text-[var(--ink-primary)]">{exp.topic}</span>
+                  <p class="mt-1 mb-0 text-[0.88rem] text-[var(--ink-secondary)]">{exp.question}</p>
+                </div>
+                <div class="shrink-0 flex items-center gap-2">
+                  <StatusBadge status={exp.status} />
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Resume -->
+  <section class="py-12 sm:py-16">
+    <div class="ss-container">
+      <div class="ss-monograph-grid">
+        <SectionIndex
+          index="07"
+          label="Contact"
+          meta="Links & resume"
+        />
+
+        <div class="max-w-[66ch]">
+          <h2 class="font-display text-[clamp(1.5rem,2.4vw,1.95rem)] font-medium m-0 mb-4">
+            Resume &amp; professional links
+          </h2>
+
+          {hasLinks ? (
+            <div class="flex flex-wrap gap-3 mt-5">
+              {profile.links.resumePath && (
+                <ActionLink href={profile.links.resumePath} variant="primary" external>
+                  Download Resume (PDF)
+                </ActionLink>
+              )}
+              {profile.links.github && (
+                <ActionLink href={profile.links.github} variant="secondary" external>
+                  GitHub
+                </ActionLink>
+              )}
+              {profile.links.linkedin && (
+                <ActionLink href={profile.links.linkedin} variant="secondary" external>
+                  LinkedIn
+                </ActionLink>
+              )}
+              {profile.links.email && (
+                <ActionLink href={`mailto:${profile.links.email}`} variant="secondary">
+                  {profile.links.email}
+                </ActionLink>
+              )}
+            </div>
+          ) : (
+            <div class="border border-dashed border-[var(--accent-orange)] bg-[var(--accent-orange-soft)] p-5 rounded-[2px] text-[0.9rem] text-[var(--ink-primary)]">
+              <p class="font-mono text-[0.72rem] uppercase tracking-[0.06em] text-[var(--accent-orange-ink)] mt-0 mb-2">
+                Verification Pending
+              </p>
+              <p class="m-0 leading-relaxed">
+                GitHub, LinkedIn, public email, and resume PDF links will appear here once verified inside <code>src/content/profile/site.json</code> (or via Pages CMS). Unconfigured links stay hidden so no broken buttons are shown.
+              </p>
+            </div>
+          )}
+
+          <p class="mt-6 mb-0 font-mono text-[0.72rem] text-[var(--ink-secondary)]">
+            Looking for documented systems? Browse <a href={withBase('/systems/')} class="text-[var(--accent-blue)] underline underline-offset-4">Systems &amp; Projects</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

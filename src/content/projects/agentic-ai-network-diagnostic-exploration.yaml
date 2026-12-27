@@ -1,0 +1,44 @@
+code: "SYS-03"
+title: "NetOps RCA — Agentic AI Network Diagnostics"
+domain: "AI & Machine Learning"
+problem: "Most AI troubleshooting demos either wrap if/else rules in heavy agent frameworks or let an LLM guess IP addresses and CLI commands without deterministic verification."
+summary: "Self-contained network incident RCA tool combining deterministic BFS topology checks, Cisco IOS CLI parsing, config-drift diffs, pure-Python BM25 runbook search, optional LLM tool-calling (OpenAI/Gemini/Ollama), in-memory dry-run verification, and SQLite approval auditing."
+capabilities:
+  - label: "Deterministic L2/L3/policy checks & multi-hop BFS path tracing"
+    state: "implemented"
+  - label: "Cisco IOS show-command parsers & config-drift diffs (stdlib difflib)"
+    state: "implemented"
+  - label: "Pure-Python BM25 runbook retrieval over 4 Markdown guides"
+    state: "implemented"
+  - label: "Optional LLM tool-calling (OpenAI, Gemini, Ollama) with offline fallback"
+    state: "implemented"
+  - label: "In-memory dry-run simulation, guardrail verifier & SQLite audit trail"
+    state: "implemented"
+  - label: "12 synthetic incident scenarios, eval runner (--strict), unittest suite & CI"
+    state: "implemented"
+  - label: "Full IOS grammar & Batfish-style forwarding simulation"
+    state: "planned"
+missingEvidence: []
+technologies:
+  - "Python"
+  - "FastAPI"
+  - "Uvicorn"
+  - "Pydantic"
+  - "httpx"
+  - "SQLite"
+  - "BM25"
+  - "Docker"
+  - "GitHub Actions"
+status: "completed"
+visibility: "active"
+ownership: "personal"
+featured: true
+featuredCaseStudy: true
+order: 1
+date: 2026-12-26
+updated: 2026-12-26
+caseStudySlug: "netops-rca"
+repositoryUrl: "https://github.com/shaa18/netops-rca"
+liveUrl: "https://netops-rca.onrender.com/"
+diagramKind: "ml-loop"
+isTemplatePlaceholder: false

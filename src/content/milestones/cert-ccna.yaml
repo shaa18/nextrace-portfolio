@@ -1,0 +1,12 @@
+type: "certification"
+title: "Cisco Certified Network Associate (CCNA)"
+organization: "Cisco"
+dateStart: "Verified Credential"
+context: "Validated core enterprise networking fundamentals — TCP/IP, routing, switching, DNS, and network operations — forming the baseline for bridging networking with cloud, automation, and AI systems."
+skills:
+  - "CCNA"
+  - "TCP/IP"
+  - "Routing & Switching"
+verificationUrl: ""
+order: 5
+isTemplatePlaceholder: false

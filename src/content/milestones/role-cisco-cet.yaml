@@ -1,0 +1,20 @@
+type: "experience"
+title: "Consulting Engineer Trainee, Customer Experience"
+organization: "Cisco — Customer Experience (CX), Lifecycle Services (LCS)"
+location: "Bengaluru, India"
+dateStart: "Sep 2026"
+dateEnd: "Present"
+context: "Working within Cisco Customer Experience enterprise networking and systems engineering workflows — connecting networking fundamentals with Python/API automation, structured verification, and cross-functional Agile delivery."
+takeaways:
+  - "Apply TCP/IP protocols, routing and switching architectures, and distributed network programmability concepts within Cisco CX enterprise networking and systems engineering workflows."
+  - "Develop Python automation scripts and REST API integrations for network configuration, telemetry data extraction, and infrastructure lifecycle automation across Linux environments."
+  - "Execute structured verification workflows, modern SDLC practices, and technical design documentation while collaborating with cross-functional Agile engineering teams."
+skills:
+  - "TCP/IP"
+  - "Routing & Switching"
+  - "Python Automation"
+  - "REST APIs"
+  - "Linux"
+  - "Telemetry"
+order: 1
+isTemplatePlaceholder: false

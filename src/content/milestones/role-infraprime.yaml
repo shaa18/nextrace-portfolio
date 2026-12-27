@@ -1,0 +1,18 @@
+type: "experience"
+title: "Cloud & Infrastructure Intern"
+organization: "Infraprime Logistics Technologies Ltd"
+location: "Gurugram, India"
+dateStart: "Dec 2024"
+dateEnd: "May 2025"
+context: "Gained hands-on exposure supporting day-to-day AWS cloud operations for an enterprise logistics-tech stack and automating repeatable system administration tasks."
+takeaways:
+  - "Supported AWS cloud infrastructure operations for an enterprise logistics-tech stack, contributing to stable day-to-day execution of cloud-hosted workloads."
+  - "Developed Bash and Python automation scripts for routine system administration tasks and repeatable environment provisioning."
+skills:
+  - "AWS"
+  - "Bash"
+  - "Python"
+  - "Linux"
+  - "Cloud Operations"
+order: 3
+isTemplatePlaceholder: false

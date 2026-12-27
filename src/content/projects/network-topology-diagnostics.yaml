@@ -1,0 +1,21 @@
+code: "SYS-03"
+title: "[TEMPLATE] Network Topology Diagnostics Notebook"
+domain: "Enterprise Networking"
+problem: "Structuring repeatable troubleshooting checks for routing reachability, DNS resolution, and segmentation drift in lab environments."
+technologies:
+  - "Python"
+  - "BGP / OSPF Labs"
+  - "Packet Analysis"
+  - "YAML Topology Specs"
+status: "in-progress"
+visibility: "archived"
+ownership: "personal"
+featured: false
+featuredCaseStudy: false
+order: 3
+date: 2026-11-18
+caseStudySlug: "network-topology-diagnostics"
+repositoryUrl: ""
+liveUrl: ""
+diagramKind: "mesh"
+isTemplatePlaceholder: true

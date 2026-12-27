@@ -1,0 +1,26 @@
+---
+interface Props {
+  label?: string;
+  tone?: 'blue' | 'orange';
+}
+
+const { label = 'Technical Insight', tone = 'blue' } = Astro.props;
+const borderColor = tone === 'orange' ? 'var(--accent-orange)' : 'var(--accent-blue)';
+const labelColor = tone === 'orange' ? 'var(--accent-orange-ink)' : 'var(--accent-blue)';
+const bgColor = tone === 'orange' ? 'var(--accent-orange-soft)' : 'var(--accent-blue-soft)';
+---
+
+<aside
+  class="my-6 px-4 py-3.5 border-l-2 rounded-r-[2px]"
+  style={`border-left-color:${borderColor}; background-color:${bgColor};`}
+>
+  <p
+    class="font-mono text-[0.68rem] uppercase tracking-[0.08em] font-medium m-0 mb-1.5"
+    style={`color:${labelColor};`}
+  >
+    {label}
+  </p>
+  <div class="text-[0.92rem] text-[var(--ink-primary)] leading-relaxed">
+    <slot />
+  </div>
+</aside>

@@ -1,0 +1,21 @@
+code: "SYS-02"
+title: "[TEMPLATE] Grounded Retrieval & Evaluation Harness"
+domain: "AI & Machine Learning"
+problem: "Reducing unverified answers in technical documentation queries by pairing structured chunk retrieval with repeatable offline checks."
+technologies:
+  - "Python"
+  - "FastAPI"
+  - "Vector Indexing"
+  - "Markdown Parsing"
+status: "experiment"
+visibility: "archived"
+ownership: "personal"
+featured: false
+featuredCaseStudy: false
+order: 2
+date: 2026-09-04
+caseStudySlug: "grounded-retrieval-harness"
+repositoryUrl: ""
+liveUrl: ""
+diagramKind: "ml-loop"
+isTemplatePlaceholder: true

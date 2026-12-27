@@ -1,0 +1,40 @@
+code: "SYS-05"
+title: "CareerCraft"
+domain: "Backend & Software Systems"
+problem: "Helping users organize skills, projects, roadmaps, and practice progress inside one modular career-growth dashboard instead of scattered static documents."
+summary: "Modular React + TypeScript + Vite frontend prototype featuring Dashboard, RoadmapView, Practice, Clans, Community, Profile, and auth pages built on Radix/shadcn UI components, with Supabase types prepared and AI recommendations planned."
+capabilities:
+  - label: "Modular React + TypeScript + Vite SPA with Radix/shadcn UI component library"
+    state: "implemented"
+  - label: "Multi-page views (Dashboard, RoadmapView, Practice, Clans, Community, Profile, Auth)"
+    state: "implemented"
+  - label: "Supabase client dependency & generated TypeScript schema types"
+    state: "partially-implemented"
+  - label: "Recorded walkthrough demo (YouTube)"
+    state: "implemented"
+  - label: "AI-powered career recommendations & real-time backend sync"
+    state: "planned"
+missingEvidence:
+  - "Confirm intended production build script (package.json currently omits vite binary name in dev/build scripts)"
+  - "Clarify whether live Supabase backend & auth are connected or mock-backed"
+technologies:
+  - "TypeScript"
+  - "React"
+  - "Vite"
+  - "Tailwind CSS"
+  - "Radix UI"
+  - "Supabase"
+  - "Framer Motion"
+status: "in-progress"
+visibility: "active"
+ownership: "personal"
+featured: true
+featuredCaseStudy: false
+order: 5
+date: 2026-07-21
+updated: 2026-07-21
+caseStudySlug: "careercraft"
+repositoryUrl: "https://github.com/shaa18/CareerCraft"
+liveUrl: "https://youtu.be/hyPdoXk4sH4"
+diagramKind: "distributed"
+isTemplatePlaceholder: false

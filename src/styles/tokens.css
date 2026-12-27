@@ -1,0 +1,96 @@
+/* NEXTRACE — Design Token System (Light & Dark) */
+
+:root {
+  color-scheme: light;
+
+  /* Light Palette — Editorial Research Paper & Blueprint Signals (Default) */
+  --bg-paper: #f4f4f0;
+  --bg-surface: #fafaf7;
+  --bg-inset: #ecece6;
+  --bg-blueprint: #eef2f7;
+
+  --ink-primary: #202522;       /* ~14.1:1 on paper */
+  --ink-secondary: #565e5b;     /* ~6.0:1 on paper — WCAG AA compliant */
+  --ink-muted: #737b78;         /* ~3.96:1 — large >=24px indices & decorative cues */
+
+  --accent-blue: #365f9d;       /* ~5.8:1 on paper */
+  --accent-blue-soft: #e7eef6;
+  --accent-orange: #d47745;     /* strokes, markers, diagram highlights */
+  --accent-orange-ink: #a64f21; /* ~5.2:1 on paper */
+  --accent-orange-soft: #f5eae3;
+
+  --domain-backend-accent: #5b6770;
+
+  --status-done-ink: #255d45;
+  --status-done-bg: #e5efe9;
+  --status-done-dot: #2e7556;
+
+  --status-exp-ink: #a64f21;
+  --status-exp-bg: #f5eae3;
+  --status-exp-dot: #d47745;
+
+  --status-wip-ink: #2d5188;
+  --status-wip-bg: #e7eef6;
+  --status-wip-dot: #365f9d;
+
+  --rule-hairline: #d9ddd7;
+  --rule-strong: #bcc3ba;
+  --backdrop-scrim: rgba(32, 37, 34, 0.45);
+
+  /* Typography */
+  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Layout & Grid */
+  --container-max: 1200px;
+  --measure-reading: 68ch;
+  --radius-crisp: 2px;
+  --masthead-height: 60px;
+
+  /* Spacing rhythm */
+  --space-section: clamp(3rem, 6vw, 5.25rem);
+  --space-block: clamp(1.5rem, 3vw, 2.5rem);
+
+  /* Motion — restrained & functional */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+}
+
+/* Dark Palette — Deep Slate Monograph & Calibrated Blueprint Signals */
+html[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg-paper: #141716;
+  --bg-surface: #1b1f1d;
+  --bg-inset: #232825;
+  --bg-blueprint: #1c2635;
+
+  --ink-primary: #e8eae6;       /* ~13.8:1 on paper */
+  --ink-secondary: #a5aea9;     /* ~7.2:1 on paper — WCAG AA+ */
+  --ink-muted: #7c8681;         /* decorative / large indices */
+
+  --accent-blue: #7ca6e8;       /* ~6.8:1 on paper */
+  --accent-blue-soft: #1f2b3d;
+  --accent-orange: #e08a59;     /* crisp strokes & signal dots */
+  --accent-orange-ink: #ee9c6d; /* ~7.3:1 on paper */
+  --accent-orange-soft: #31231b;
+
+  --domain-backend-accent: #8c9aa4;
+
+  --status-done-ink: #7cc6a2;
+  --status-done-bg: #192c23;
+  --status-done-dot: #56b086;
+
+  --status-exp-ink: #ee9c6d;
+  --status-exp-bg: #31231b;
+  --status-exp-dot: #e08a59;
+
+  --status-wip-ink: #8ab3f0;
+  --status-wip-bg: #1d293a;
+  --status-wip-dot: #7ca6e8;
+
+  --rule-hairline: #2d3330;
+  --rule-strong: #444d48;
+  --backdrop-scrim: rgba(7, 9, 8, 0.72);
+}

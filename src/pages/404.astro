@@ -1,0 +1,22 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ActionLink from '@/components/ui/ActionLink.astro';
+---
+
+<BaseLayout title="404 — Signal Not Found" description="The requested page could not be found.">
+  <section class="py-20 sm:py-28">
+    <div class="ss-container max-w-[68ch]">
+      <span class="ss-section-index">ERR · 404</span>
+      <h1 class="font-display text-[clamp(2.1rem,4vw,3.1rem)] font-medium mt-3 mb-4 leading-tight">
+        Signal not found at this route.
+      </h1>
+      <p class="text-[1.02rem] text-[var(--ink-secondary)] leading-relaxed m-0">
+        The page you requested may have moved, been archived, or does not exist in this index.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <ActionLink href="/" variant="primary">Return to Overview →</ActionLink>
+        <ActionLink href="/systems/" variant="secondary">Browse Systems</ActionLink>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
