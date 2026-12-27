@@ -105,6 +105,7 @@ const projects = defineCollection({
     domain: z.enum(DOMAINS),
     problem: z.string(),
     summary: z.string().optional(),
+    seoDescription: z.string().optional(),
     capabilities: z
       .array(
         z.object({

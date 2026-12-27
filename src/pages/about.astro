@@ -5,20 +5,48 @@ import SectionIndex from '@/components/ui/SectionIndex.astro';
 import ActionLink from '@/components/ui/ActionLink.astro';
 import StatusBadge from '@/components/projects/StatusBadge.astro';
 import { SKILL_TIER_META } from '@/utils/content';
+import { buildProfilePageGraph, normalizeCanonicalUrl } from '@/utils/seo';
 import { withBase } from '@/utils/withBase';
 
 const profileEntry = await getEntry('profile', 'site');
 const profile = profileEntry!.data;
 const milestones = (await getCollection('milestones')).sort((a, b) => a.data.order - b.data.order);
+const currentRole = milestones.find((m) => m.data.type === 'experience' && m.data.dateEnd === 'Present');
+const education = milestones.find((m) => m.data.type === 'education');
 
 const hasLinks = Boolean(
   profile.links.github || profile.links.linkedin || profile.links.email || profile.links.resumePath
 );
+
+const siteOrigin = Astro.site || Astro.url.origin;
+const homeUrl = normalizeCanonicalUrl(withBase('/'), siteOrigin);
+const aboutUrl = normalizeCanonicalUrl(withBase('/about/'), siteOrigin);
+const aboutTitle = `About ${profile.name}`;
+const aboutDescription = `Learn about ${profile.name} — systems thinking, tiered technical skills across enterprise networking, cloud, DevOps, backend, and applied AI.`;
+
+const aboutJsonLd = buildProfilePageGraph({
+  url: aboutUrl,
+  name: `${aboutTitle} | ${profile.siteName}`,
+  description: aboutDescription,
+  homeUrl,
+  person: {
+    name: profile.name,
+    description: profile.supportingStatement,
+    sameAs: [profile.links.github, profile.links.linkedin],
+    jobTitle: currentRole?.data.title,
+    worksFor: currentRole?.data.organization.startsWith('Cisco') ? 'Cisco' : currentRole?.data.organization,
+    alumniOf: education?.data.organization,
+    addressLocality: profile.location?.split(',')[0]?.trim(),
+    addressCountry: profile.location?.toLowerCase().includes('india') ? 'IN' : undefined,
+    knowsAbout: profile.positioningAreas.map((area) => area.title),
+  },
+});
 ---
 
 <BaseLayout
-  title="About"
-  description={`Background, career journey, tiered skills, engineering approach, and technical interests for ${profile.name}.`}
+  title={aboutTitle}
+  description={aboutDescription}
+  jsonLd={aboutJsonLd}
 >
   <!-- Background -->
   <section class="py-12 sm:py-16 border-b border-[var(--rule-hairline)]">

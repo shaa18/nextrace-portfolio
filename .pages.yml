@@ -165,6 +165,9 @@ content:
       - name: summary
         label: Solution Summary (concise card text)
         type: text
+      - name: seoDescription
+        label: SEO Meta Description (optional, ≤160 chars)
+        type: text
       - name: capabilities
         label: Capability Status List
         type: object

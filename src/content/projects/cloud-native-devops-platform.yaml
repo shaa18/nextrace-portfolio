@@ -3,6 +3,7 @@ title: "Cloud Native DevOps Platform"
 domain: "Cloud & DevOps"
 problem: "Standardizing repeatable builds, automated quality gating, hardened container packaging, and zero-downtime Kubernetes rollouts for a modular Java microservice."
 summary: "Production-inspired Spring Boot service demonstrating a complete CI/CD workflow across Jenkins, GitHub Actions (JaCoCo), SonarQube quality gates, Artifactory publishing, non-root multi-stage Docker builds, and health-probe-backed Kubernetes deployments."
+seoDescription: "Spring Boot microservice demonstrating CI/CD with Jenkins, GitHub Actions, SonarQube gates, Artifactory, non-root Docker builds, and Kubernetes manifests."
 capabilities:
   - label: "Spring Boot REST service (/, /status, /info, /actuator/health) with unit tests"
     state: "implemented"

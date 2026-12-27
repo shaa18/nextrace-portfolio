@@ -1,11 +1,15 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionIndex from '@/components/ui/SectionIndex.astro';
 import TechTag from '@/components/projects/TechTag.astro';
 import { MILESTONE_TYPES } from '@/content.config';
 import { MILESTONE_TYPE_LABELS } from '@/utils/content';
+import { buildCollectionPageGraph, normalizeCanonicalUrl } from '@/utils/seo';
+import { withBase } from '@/utils/withBase';
 
+const profileEntry = await getEntry('profile', 'site');
+const profile = profileEntry!.data;
 const milestones = (await getCollection('milestones')).sort((a, b) => a.data.order - b.data.order);
 
 const grouped = MILESTONE_TYPES.map((type) => ({
@@ -13,11 +17,27 @@ const grouped = MILESTONE_TYPES.map((type) => ({
   label: MILESTONE_TYPE_LABELS[type],
   items: milestones.filter((m) => m.data.type === type),
 })).filter((g) => g.items.length > 0);
+
+const siteOrigin = Astro.site || Astro.url.origin;
+const homeUrl = normalizeCanonicalUrl(withBase('/'), siteOrigin);
+const milestonesUrl = normalizeCanonicalUrl(withBase('/milestones/'), siteOrigin);
+const milestonesTitle = `Milestones & Certifications — ${profile.name}`;
+const milestonesDescription =
+  'Career experience, B.Tech CS (AI/ML) education, and Cisco, AWS, and Google Cloud certifications earned by Shashank Dadhich, presented with context.';
+
+const milestonesJsonLd = buildCollectionPageGraph({
+  name: `${milestonesTitle} | ${profile.siteName}`,
+  description: milestonesDescription,
+  url: milestonesUrl,
+  homeUrl,
+  breadcrumbName: 'Milestones',
+});
 ---
 
 <BaseLayout
-  title="Milestones"
-  description="Education, professional experience, certifications, achievements, and learning milestones presented with context."
+  title={milestonesTitle}
+  description={milestonesDescription}
+  jsonLd={milestonesJsonLd}
 >
   <section class="py-12 sm:py-16 border-b border-[var(--rule-hairline)]">
     <div class="ss-container">

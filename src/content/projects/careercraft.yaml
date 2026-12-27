@@ -3,6 +3,7 @@ title: "CareerCraft"
 domain: "Backend & Software Systems"
 problem: "Helping users organize skills, projects, roadmaps, and practice progress inside one modular career-growth dashboard instead of scattered static documents."
 summary: "Modular React + TypeScript + Vite frontend prototype featuring Dashboard, RoadmapView, Practice, Clans, Community, Profile, and auth pages built on Radix/shadcn UI components, with Supabase types prepared and AI recommendations planned."
+seoDescription: "Modular React, TypeScript, and Vite career-growth dashboard prototype built with Radix UI and Supabase schema preparation, plus walkthrough demo."
 capabilities:
   - label: "Modular React + TypeScript + Vite SPA with Radix/shadcn UI component library"
     state: "implemented"

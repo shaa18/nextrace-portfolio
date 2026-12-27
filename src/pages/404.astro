@@ -3,7 +3,11 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import ActionLink from '@/components/ui/ActionLink.astro';
 ---
 
-<BaseLayout title="404 — Signal Not Found" description="The requested page could not be found.">
+<BaseLayout
+  title="404 — Signal Not Found"
+  description="The requested page could not be found."
+  robots="noindex, follow"
+>
   <section class="py-20 sm:py-28">
     <div class="ss-container max-w-[68ch]">
       <span class="ss-section-index">ERR · 404</span>

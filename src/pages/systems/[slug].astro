@@ -16,7 +16,11 @@ import {
   formatMonthYear,
   OWNERSHIP_LABELS,
 } from '@/utils/content';
-import { buildArticleSchema } from '@/utils/seo';
+import {
+  buildProjectGraph,
+  normalizeCanonicalUrl,
+  truncateMetaDescription,
+} from '@/utils/seo';
 import { withBase } from '@/utils/withBase';
 
 export async function getStaticPaths() {
@@ -74,22 +78,44 @@ const hasArtifacts = Boolean(
 );
 
 const pageDescription = d?.subtitle || p.summary || p.problem;
+const metaDescription = p.seoDescription || truncateMetaDescription(pageDescription, 160);
+const siteOrigin = Astro.site || Astro.url.origin;
+const homeUrl = normalizeCanonicalUrl(withBase('/'), siteOrigin);
+const systemsUrl = normalizeCanonicalUrl(withBase('/systems/'), siteOrigin);
+const canonicalProjectUrl = normalizeCanonicalUrl(withBase(`/systems/${currentSlug}/`), siteOrigin);
+const ogImageUrl = new URL(withBase('/assets/og-nextrace.png'), siteOrigin).toString();
+const isPublicSourceRepo =
+  Boolean(p.repositoryUrl) && !p.missingEvidence.some((m) => /source code|not yet pushed/i.test(m));
 
-const articleJsonLd = buildArticleSchema({
-  headline: p.title,
-  description: pageDescription,
-  url: new URL(withBase(`/systems/${currentSlug}/`), Astro.site || Astro.url.origin).toString(),
+const projectJsonLd = buildProjectGraph({
+  title: p.title,
+  description: metaDescription,
+  url: canonicalProjectUrl,
+  homeUrl,
+  systemsUrl,
   authorName: profile.name,
+  authorUrl: homeUrl,
+  imageUrl: ogImageUrl,
   datePublished: p.date.toISOString(),
   dateModified: p.updated?.toISOString(),
+  keywords: p.technologies,
+  repositoryUrl: p.repositoryUrl || undefined,
+  isPublicSourceRepo,
 });
 ---
 
 <BaseLayout
-  title={`${p.code}: ${p.title}`}
-  description={pageDescription}
+  title={p.title}
+  description={metaDescription}
   ogType="article"
-  jsonLd={articleJsonLd}
+  ogImageAlt={`${p.title} — ${profile.siteName} case study by ${profile.name}`}
+  articleMeta={{
+    publishedTime: p.date.toISOString(),
+    modifiedTime: p.updated?.toISOString(),
+    author: profile.name,
+    tags: p.technologies,
+  }}
+  jsonLd={projectJsonLd}
   hasMermaid={hasMermaid}
 >
   <article>

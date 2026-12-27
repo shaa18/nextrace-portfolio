@@ -2,7 +2,7 @@
 import { getCollection, getEntry, render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { estimateReadingMinutes, formatEditorialDate, NOTE_CATEGORY_LABELS } from '@/utils/content';
-import { buildArticleSchema } from '@/utils/seo';
+import { buildArticleSchema, normalizeCanonicalUrl, truncateMetaDescription } from '@/utils/seo';
 import { withBase } from '@/utils/withBase';
 
 export async function getStaticPaths() {
@@ -53,20 +53,41 @@ const toc = headings.filter((h) => h.depth === 2);
 const profileEntry = await getEntry('profile', 'site');
 const profile = profileEntry!.data;
 
+const siteOrigin = Astro.site || Astro.url.origin;
+const homeUrl = normalizeCanonicalUrl(withBase('/'), siteOrigin);
+const notesIndexUrl = normalizeCanonicalUrl(withBase('/notes/'), siteOrigin);
+const noteUrl = normalizeCanonicalUrl(withBase(`/notes/${note.id}/`), siteOrigin);
+const ogImageUrl = new URL(withBase('/assets/og-nextrace.png'), siteOrigin).toString();
+const metaDescription = truncateMetaDescription(note.data.summary, 160);
+
 const jsonLd = buildArticleSchema({
   headline: note.data.title,
-  description: note.data.summary,
-  url: new URL(withBase(`/notes/${note.id}/`), Astro.site || Astro.url.origin).toString(),
+  description: metaDescription,
+  url: noteUrl,
   authorName: profile.name,
+  authorUrl: homeUrl,
+  imageUrl: ogImageUrl,
   datePublished: note.data.publishedAt.toISOString(),
   dateModified: note.data.updatedAt?.toISOString(),
+  keywords: note.data.tags,
+  breadcrumbs: [
+    { name: 'Overview', url: homeUrl },
+    { name: 'Research & Insights', url: notesIndexUrl },
+    { name: note.data.title, url: noteUrl },
+  ],
 });
 ---
 
 <BaseLayout
   title={note.data.title}
-  description={note.data.summary}
+  description={metaDescription}
   ogType="article"
+  articleMeta={{
+    publishedTime: note.data.publishedAt.toISOString(),
+    modifiedTime: note.data.updatedAt?.toISOString(),
+    author: profile.name,
+    tags: note.data.tags,
+  }}
   jsonLd={jsonLd}
   hasMermaid={hasMermaid}
 >

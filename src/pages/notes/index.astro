@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionIndex from '@/components/ui/SectionIndex.astro';
 import { NOTE_CATEGORIES } from '@/content.config';
@@ -8,18 +8,38 @@ import {
   formatEditorialDate,
   NOTE_CATEGORY_LABELS,
 } from '@/utils/content';
+import { buildCollectionPageGraph, normalizeCanonicalUrl } from '@/utils/seo';
 import { withBase } from '@/utils/withBase';
+
+const profileEntry = await getEntry('profile', 'site');
+const profile = profileEntry!.data;
 
 const notes = (await getCollection('fieldNotes'))
   .filter((n) => !n.data.draft)
   .sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
 
 const allTags = Array.from(new Set(notes.flatMap((n) => n.data.tags))).sort();
+
+const siteOrigin = Astro.site || Astro.url.origin;
+const homeUrl = normalizeCanonicalUrl(withBase('/'), siteOrigin);
+const notesUrl = normalizeCanonicalUrl(withBase('/notes/'), siteOrigin);
+const notesTitle = `Research & Insights — ${profile.name}`;
+const notesDescription =
+  'Upcoming PRDs, technical research, independent case studies, and solution blueprints by Shashank Dadhich at NEXTRACE.';
+
+const notesJsonLd = buildCollectionPageGraph({
+  name: `${notesTitle} | ${profile.siteName}`,
+  description: notesDescription,
+  url: notesUrl,
+  homeUrl,
+  breadcrumbName: 'Research & Insights',
+});
 ---
 
 <BaseLayout
-  title="Research & Insights"
-  description="A space for ideas in progress. Research, product thinking and technical explorations are currently taking shape."
+  title={notesTitle}
+  description={notesDescription}
+  jsonLd={notesJsonLd}
 >
   {notes.length === 0 ? (
     <section class="py-24 sm:py-32 lg:py-40">

@@ -8,9 +8,11 @@ import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   project: CollectionEntry<'projects'>;
+  headingTag?: 'h2' | 'h3';
 }
 
-const { project } = Astro.props;
+const { project, headingTag = 'h3' } = Astro.props;
+const Heading = headingTag;
 const p = project.data;
 const targetSlug = p.caseStudySlug || project.id;
 const detailHref = withBase(`/systems/${targetSlug}/`);
@@ -47,11 +49,11 @@ const accentColor = DOMAIN_ACCENT[p.domain];
       </div>
 
       <!-- Title -->
-      <h3 class="font-display text-[1.32rem] sm:text-[1.42rem] font-medium text-[var(--ink-primary)] m-0 leading-snug">
+      <Heading class="font-display text-[1.32rem] sm:text-[1.42rem] font-medium text-[var(--ink-primary)] m-0 leading-snug">
         <a href={detailHref} class="no-underline text-inherit group-hover:text-[var(--accent-blue)] transition-colors">
           {p.title}
         </a>
-      </h3>
+      </Heading>
 
       <!-- Problem Statement -->
       <p class="mt-2.5 mb-0 text-[0.94rem] text-[var(--ink-secondary)] leading-relaxed max-w-[66ch]">

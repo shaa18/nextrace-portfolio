@@ -9,11 +9,14 @@ import ProjectSchematic from '@/components/diagrams/ProjectSchematic.astro';
 import StatusBadge from '@/components/projects/StatusBadge.astro';
 import InsightCallout from '@/components/case-study/InsightCallout.astro';
 import { formatEditorialDate, NOTE_CATEGORY_LABELS } from '@/utils/content';
-import { buildPersonSchema } from '@/utils/seo';
+import { buildHomeGraph, normalizeCanonicalUrl } from '@/utils/seo';
 import { withBase } from '@/utils/withBase';
 
 const profileEntry = await getEntry('profile', 'site');
 const profile = profileEntry!.data;
+const milestones = await getCollection('milestones');
+const currentRole = milestones.find((m) => m.data.type === 'experience' && m.data.dateEnd === 'Present');
+const education = milestones.find((m) => m.data.type === 'education');
 
 const allProjects = (await getCollection('projects'))
   .filter((p) => p.data.visibility === 'active')
@@ -33,18 +36,35 @@ const allNotes = (await getCollection('fieldNotes'))
   .sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
 const latestNotes = allNotes.slice(0, 3);
 
-const personJsonLd = buildPersonSchema({
-  name: profile.name,
-  url: new URL(withBase('/'), Astro.site || Astro.url.origin).toString(),
-  description: profile.supportingStatement,
-  sameAs: [profile.links.github, profile.links.linkedin],
+const siteOrigin = Astro.site || Astro.url.origin;
+const homeUrl = normalizeCanonicalUrl(withBase('/'), siteOrigin);
+const homepageTitle = 'Shashank Dadhich | AI, Cloud & Engineering Portfolio';
+const homepageDescription =
+  "Explore Shashank Dadhich's engineering portfolio featuring enterprise networking, cloud technologies, DevOps, applied AI and software projects.";
+
+const homeJsonLd = buildHomeGraph({
+  siteName: profile.siteName,
+  siteUrl: homeUrl,
+  siteDescription: homepageDescription,
+  person: {
+    name: profile.name,
+    description: profile.supportingStatement,
+    sameAs: [profile.links.github, profile.links.linkedin],
+    jobTitle: currentRole?.data.title,
+    worksFor: currentRole?.data.organization.startsWith('Cisco') ? 'Cisco' : currentRole?.data.organization,
+    alumniOf: education?.data.organization,
+    addressLocality: profile.location?.split(',')[0]?.trim(),
+    addressCountry: profile.location?.toLowerCase().includes('india') ? 'IN' : undefined,
+    knowsAbout: profile.positioningAreas.map((area) => area.title),
+  },
 });
 ---
 
 <BaseLayout
-  title={`${profile.siteName} — ${profile.name}`}
-  description={profile.supportingStatement}
-  jsonLd={personJsonLd}
+  title={homepageTitle}
+  description={homepageDescription}
+  exactTitle={true}
+  jsonLd={homeJsonLd}
 >
   <!-- HERO — Editorial Personal Identity -->
   <section class="py-16 sm:py-22 lg:py-28 border-b border-[var(--rule-hairline)]">

@@ -5,16 +5,38 @@ import SectionIndex from '@/components/ui/SectionIndex.astro';
 import ProjectRow from '@/components/projects/ProjectRow.astro';
 import { DOMAINS, PROJECT_STATUSES } from '@/content.config';
 import { domainSlug, STATUS_META } from '@/utils/content';
+import { buildCollectionPageGraph, normalizeCanonicalUrl, truncateMetaDescription } from '@/utils/seo';
 import { withBase } from '@/utils/withBase';
 
 const allProjects = (await getCollection('projects'))
   .filter((p) => p.data.visibility === 'active')
   .sort((a, b) => a.data.order - b.data.order);
+
+const siteOrigin = Astro.site || Astro.url.origin;
+const homeUrl = normalizeCanonicalUrl(withBase('/'), siteOrigin);
+const systemsUrl = normalizeCanonicalUrl(withBase('/systems/'), siteOrigin);
+const systemsTitle = 'Systems & Projects — Shashank Dadhich';
+const systemsDescription =
+  'Engineering projects by Shashank Dadhich across applied AI, cloud and DevOps, and software systems — with architecture diagrams, trade-offs, and source links.';
+
+const systemsJsonLd = buildCollectionPageGraph({
+  name: `${systemsTitle} | NEXTRACE`,
+  description: systemsDescription,
+  url: systemsUrl,
+  homeUrl,
+  breadcrumbName: 'Systems',
+  items: allProjects.map((project) => ({
+    name: project.data.title,
+    url: normalizeCanonicalUrl(withBase(`/systems/${project.data.caseStudySlug || project.id}/`), siteOrigin),
+    description: project.data.seoDescription || truncateMetaDescription(project.data.summary || project.data.problem, 160),
+  })),
+});
 ---
 
 <BaseLayout
-  title="Systems & Projects"
-  description="Engineering projects and experiments organized across Cloud & DevOps, AI & ML, Enterprise Networking, Security, and Backend & Software Systems."
+  title={systemsTitle}
+  description={systemsDescription}
+  jsonLd={systemsJsonLd}
 >
   <section class="py-12 sm:py-16 border-b border-[var(--rule-hairline)]">
     <div class="ss-container">
@@ -96,7 +118,7 @@ const allProjects = (await getCollection('projects'))
           <!-- Project Dossier List -->
           <div id="ss-project-list" class="mt-6 flex flex-col gap-4">
             {allProjects.map((project) => (
-              <ProjectRow project={project} />
+              <ProjectRow project={project} headingTag="h2" />
             ))}
           </div>
 
