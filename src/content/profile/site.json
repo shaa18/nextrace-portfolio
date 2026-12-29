@@ -19,7 +19,7 @@
     },
     {
       "title": "Cloud & Containers",
-      "focus": "AWS operations, Google Cloud (GCP) architecture certification, Docker multi-stage builds, Kubernetes orchestration, and health probes."
+      "focus": "AWS operations, Docker multi-stage builds, Kubernetes orchestration, and health probes."
     },
     {
       "title": "CI/CD & Release Reliability",
